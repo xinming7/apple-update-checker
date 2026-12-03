@@ -1,21 +1,37 @@
 {
-  "lastChecked": "2026-12-02T09:39:22.108Z",
+  "lastChecked": "2026-12-03T14:02:14.514Z",
   "platforms": {
     "ios": {
       "name": "iOS",
       "updates": [
         {
           "platform": "iOS",
+          "version": "27.2.2",
+          "build": "24V560",
+          "postingDate": "2026-12-02",
+          "title": "iOS 27.2.2",
+          "_updateType": "minor",
+          "_firmwareUrls": {},
+          "firstSeen": "2026-12-03T14:02:14.514Z"
+        },
+        {
+          "platform": "iOS",
           "version": "27.2.1",
-          "build": "24V553",
-          "postingDate": "2026-11-18",
+          "build": "24B92034",
+          "postingDate": "2026-11-12",
           "title": "iOS 27.2.1",
           "_updateType": "minor",
           "_firmwareUrls": {},
-          "firstSeen": "2026-11-18T23:40:07.466Z"
+          "firstSeen": "2026-12-03T14:02:14.514Z"
         }
       ],
       "_history": [
+        {
+          "version": "27.2.2",
+          "build": "24V560",
+          "postingDate": "2026-12-02",
+          "firstSeen": "2026-12-03T14:02:14.514Z"
+        },
         {
           "version": "27.2.1",
           "build": "24V553",
@@ -248,9 +264,10 @@
   ],
   "_intervalStats": {
     "ios": {
-      "avgDays": 6,
-      "daysSinceLast": 14,
+      "avgDays": 7,
+      "daysSinceLast": 1,
       "history": [
+        14,
         6,
         3,
         10,
@@ -261,7 +278,7 @@
     },
     "macos": {
       "avgDays": 14,
-      "daysSinceLast": 23,
+      "daysSinceLast": 24,
       "history": [
         4,
         10,
@@ -270,7 +287,7 @@
     },
     "watchos": {
       "avgDays": 21,
-      "daysSinceLast": 23,
+      "daysSinceLast": 24,
       "history": [
         14,
         28
@@ -278,7 +295,7 @@
     },
     "tvos": {
       "avgDays": 13,
-      "daysSinceLast": 19,
+      "daysSinceLast": 20,
       "history": [
         11,
         7,
@@ -287,7 +304,7 @@
     },
     "visionos": {
       "avgDays": 18,
-      "daysSinceLast": 23,
+      "daysSinceLast": 24,
       "history": [
         14,
         21

@@ -1,5 +1,5 @@
 {
-  "lastScanned": "2026-12-02T09:39:22.624Z",
+  "lastScanned": "2026-12-03T14:02:18.854Z",
   "totalEntries": 281,
   "recentDetails": [
     {
@@ -70,8 +70,8 @@
   "localMatches": [
     {
       "platform": "iOS",
-      "version": "27.2.1",
-      "build": "24V553",
+      "version": "27.2.2",
+      "build": "24V560",
       "securityUrl": "https://support.apple.com/en-us/149715",
       "securityTitle": "iOS 27.2.1 and iPadOS 27.2.1",
       "cveCount": 9

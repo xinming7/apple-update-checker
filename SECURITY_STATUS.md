@@ -1,6 +1,6 @@
 # Apple 安全更新追踪
 
-> 最后扫描: 2026/12/2 17:39:22
+> 最后扫描: 2026/12/3 22:02:18
 
 > 数据来源: [Apple Security Updates](https://support.apple.com/en-us/100100)
 
@@ -8,7 +8,7 @@
 
 | 平台 | 版本 | CVE 数量 | 安全公告 |
 |------|------|----------|----------|
-| iOS | 27.2.1 | 9 | [查看](https://support.apple.com/en-us/149715) |
+| iOS | 27.2.2 | 9 | [查看](https://support.apple.com/en-us/149715) |
 | macOS | 27.2.1 | 8 | [查看](https://support.apple.com/en-us/149718) |
 | watchOS | 27.2.1 | 9 | [查看](https://support.apple.com/en-us/149722) |
 | tvOS | 27.2.1 | 7 | [查看](https://support.apple.com/en-us/149721) |
