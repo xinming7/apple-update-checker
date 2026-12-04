@@ -107,3 +107,14 @@ This managed section applies to all non-trivial code changes. Pure typos, format
 - Call out breaking changes explicitly.
 - Before merge: CI passes, all review threads are resolved, and the PR description matches the final diff.
 <!-- github-delivery-workflow:end -->
+
+<!-- apple-update-checker:github-delivery-supplement:start -->
+### 本仓库合并门禁补充：无 PR CI 时怎么办
+
+本仓库现有工作流只在 `schedule` 和 `workflow_dispatch` 触发，没有 `pull_request` 检查。因此 managed block 中的“CI passes”按以下规则执行：
+
+1. PR 若配置了检查，必须通过。
+2. PR 若没有配置检查，必须在本地运行并记录相关验证，至少包括 `npm test`。
+3. 只有本地验证通过、review threads 全部解决，且用户明确确认后，才可合并。
+4. 不得把“本地验证通过”描述成“GitHub CI 通过”。
+<!-- apple-update-checker:github-delivery-supplement:end -->
