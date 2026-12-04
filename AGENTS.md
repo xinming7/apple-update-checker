@@ -66,3 +66,55 @@ Node.js 22 + 纯 JavaScript（CommonJS），零运行时依赖（`package.json` 
 - 上游依赖 update-hub 的 `POST /api/projects/ios-update-check/updates`（项目名 `ios-update-check`）与
   `GET /api/daily-digest`；改 update-hub 的接口契约会打断这里（404 时自动注册项目再重试一次，
   这个语义别乱改）。
+
+<!-- github-delivery-workflow:start -->
+## GitHub Delivery Workflow
+
+This managed section applies to all non-trivial code changes. Pure typos, formatting, or one-line documentation fixes may skip the Issue but still require a PR. When unsure, treat the change as non-trivial.
+
+1. Search for an existing Issue before development; create one when none exists.
+2. Never push directly to the default branch. Create a branch named `<type>/<issue-number>-<short-slug>`.
+3. Open a Draft PR after the first meaningful commit.
+4. Link the PR to its Issue with `Closes #<issue-number>` and include a summary, verification, and risk/rollback.
+5. Record material decisions, test results, and blockers in the PR description or comments, not only in chat.
+6. Before completion, run relevant tests, review the complete diff, update the PR description, and handle every review comment.
+7. Do not merge without explicit user confirmation.
+8. Do not report completion without the Issue and PR links.
+
+### Issue minimum
+
+- Background or problem
+- Goal
+- In scope
+- Out of scope
+- Acceptance criteria
+- Risk
+
+### PR minimum
+
+- `Closes #<issue-number>`
+- Change summary
+- Verification performed
+- Risk and rollback
+
+### Code Review Rules
+
+- Prioritize correctness, edge cases, error handling, data consistency, and regression risk.
+- Report only issues that can cause incorrect behavior, security exposure, data loss, or interface breakage.
+- New behavior must have tests that verify real behavior, not only mock calls.
+- Leave formatting and mechanical checks to CI.
+- Do not treat personal preference as a blocking issue.
+- Call out breaking changes explicitly.
+- Before merge: CI passes, all review threads are resolved, and the PR description matches the final diff.
+<!-- github-delivery-workflow:end -->
+
+<!-- apple-update-checker:github-delivery-supplement:start -->
+### 本仓库合并门禁补充：无 PR CI 时怎么办
+
+本仓库现有工作流只在 `schedule` 和 `workflow_dispatch` 触发，没有 `pull_request` 检查。因此 managed block 中的“CI passes”按以下规则执行：
+
+1. PR 若配置了检查，必须通过。
+2. PR 若没有配置检查，必须在本地运行并记录相关验证，至少包括 `npm test`。
+3. 只有本地验证通过、review threads 全部解决，且用户明确确认后，才可合并。
+4. 不得把“本地验证通过”描述成“GitHub CI 通过”。
+<!-- apple-update-checker:github-delivery-supplement:end -->
