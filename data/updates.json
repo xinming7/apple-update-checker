@@ -1,18 +1,18 @@
 {
-  "lastChecked": "2026-12-10T11:52:48.468Z",
+  "lastChecked": "2026-12-11T04:56:05.800Z",
   "platforms": {
     "ios": {
       "name": "iOS",
       "updates": [
         {
           "platform": "iOS",
-          "version": "27.2.2",
-          "build": "24V560",
-          "postingDate": "2026-12-02",
-          "title": "iOS 27.2.2",
+          "version": "27.3",
+          "build": "24V669",
+          "postingDate": "2026-12-10",
+          "title": "iOS 27.3",
           "_updateType": "minor",
           "_firmwareUrls": {},
-          "firstSeen": "2026-12-03T14:02:14.514Z"
+          "firstSeen": "2026-12-11T04:56:05.800Z"
         },
         {
           "platform": "iOS",
@@ -26,6 +26,12 @@
         }
       ],
       "_history": [
+        {
+          "version": "27.3",
+          "build": "24V669",
+          "postingDate": "2026-12-10",
+          "firstSeen": "2026-12-11T04:56:05.800Z"
+        },
         {
           "version": "27.2.2",
           "build": "24V560",
@@ -238,8 +244,9 @@
   "_intervalStats": {
     "ios": {
       "avgDays": 7,
-      "daysSinceLast": 8,
+      "daysSinceLast": 1,
       "history": [
+        8,
         14,
         6,
         3,
@@ -251,7 +258,7 @@
     },
     "macos": {
       "avgDays": 14,
-      "daysSinceLast": 31,
+      "daysSinceLast": 32,
       "history": [
         4,
         10,
@@ -260,7 +267,7 @@
     },
     "watchos": {
       "avgDays": 21,
-      "daysSinceLast": 31,
+      "daysSinceLast": 32,
       "history": [
         14,
         28
@@ -268,7 +275,7 @@
     },
     "tvos": {
       "avgDays": 13,
-      "daysSinceLast": 27,
+      "daysSinceLast": 28,
       "history": [
         11,
         7,
@@ -277,7 +284,7 @@
     },
     "visionos": {
       "avgDays": 18,
-      "daysSinceLast": 31,
+      "daysSinceLast": 32,
       "history": [
         14,
         21

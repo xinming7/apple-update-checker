@@ -1,5 +1,5 @@
 {
-  "lastScanned": "2026-12-10T11:52:48.783Z",
+  "lastScanned": "2026-12-11T04:56:07.331Z",
   "totalEntries": 281,
   "recentDetails": [
     {
@@ -70,11 +70,11 @@
   "localMatches": [
     {
       "platform": "iOS",
-      "version": "27.2.2",
-      "build": "24V560",
-      "securityUrl": "https://support.apple.com/en-us/149715",
-      "securityTitle": "iOS 27.2.1 and iPadOS 27.2.1",
-      "cveCount": 9
+      "version": "27.3",
+      "build": "24V669",
+      "securityUrl": "https://support.apple.com/en-us/149034",
+      "securityTitle": "iOS 27 and iPadOS 27",
+      "cveCount": 163
     },
     {
       "platform": "macOS",
@@ -316,7 +316,7 @@
       "version": "27",
       "date": "14 Sep 2026",
       "url": "https://support.apple.com/en-us/149034",
-      "cveCount": 0
+      "cveCount": 163
     },
     {
       "title": "iOS 26.7 and iPadOS 26.7",
