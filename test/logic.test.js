@@ -11,7 +11,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { truncateHtmlMessage } = require('../scripts/utils');
+const { truncateHtmlMessage } = require('../dist/utils');
 const tsPlatforms = require('../dist/domain/platforms');
 const tsVersion = require('../dist/domain/version');
 const tsPmv = require('../dist/sources/pmv');
@@ -107,7 +107,7 @@ test('truncateHtmlMessage: 真实长消息（含 a/b 嵌套）保持配平', () 
 
 // ─── security-scanner URL 正则 ────────────────────────────────
 
-// 与 scripts/security-scanner.js 的备用方案保持一致
+// 与 src/sources/apple-security.ts 的备用方案保持一致
 const LINK_RE = /<a[^>]+href="(https:\/\/support\.apple\.com\/en-us\/(?:HT\d+|\d+)[^"]*)"[^>]*>((?:iOS|iPadOS|macOS|watchOS|tvOS|visionOS|Safari)\s+[\d.]+[^<]*)<\/a>/gi;
 
 test('security-scanner: 备用正则匹配现代数字 ID 公告 URL', () => {
@@ -136,7 +136,7 @@ const path = require('path');
 
 // ─── 平台图标映射 ─────────────────────────────────────────────
 
-const { ALL_PLATFORMS, platformIcon } = require('../scripts/check-updates');
+const { ALL_PLATFORMS, platformIcon } = require('../dist/domain/platforms');
 
 test('platformIcon: 五个平台各有独立图标', () => {
   const icons = Object.values(ALL_PLATFORMS).map(p => p.icon);
@@ -165,7 +165,7 @@ test('platformIcon: XProtect 用盾牌，未知平台回落手机', () => {
  * 该文件在 require 时会执行主流程，因此这里改为读取源码、
  * 用 Function 构造只取 detectChanges —— 避免跑整条网络流程。
  */
-const { detectChanges } = require('../scripts/check-updates');
+const { detectChanges } = require('../dist/services/change-detector');
 
 function withTmpDir(fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'auc-test-'));
@@ -229,7 +229,7 @@ test('detectChanges: 上次抓取失败(_fetchError)的平台跳过比对', () =
 
 // ─── computeIntervalStats ─────────────────────────────────────
 
-const { computeIntervalStats, updateHistory } = require('../scripts/check-updates');
+const { computeIntervalStats, updateHistory } = require('../dist/services/history');
 
 test('computeIntervalStats: 只有一条时只给 daysSinceLast，不编造 avgDays', () => {
   const now = new Date().toISOString();
@@ -326,9 +326,10 @@ test('updateHistory: 超过上限时截断到 HISTORY_LIMIT', () => {
 // 下面用真实页面的片段做断言，改坏立刻能发现。
 
 const {
-  extractVersion, parseSecurityPage, findVersionSection, detectDegraded, LIST_DATE_RE,
+  extractVersion, parseSecurityPage, findVersionSection, LIST_DATE_RE,
   PLATFORM_VERSION_RE,
-} = require('../scripts/security-scanner');
+} = require('../dist/sources/apple-security');
+const { detectDegraded } = require('../dist/services/security-scan');
 
 test('security-scanner: 列表页日期是英式 "28 Sep 2026"', () => {
   const row = '<td><p class="gb-paragraph">28 Sep 2026</p></td>';
@@ -401,7 +402,7 @@ test('detectDegraded: 零条目判定降级', () => {
 // 旧实现用 seg2 直接切两段，公告写 "27"、本地写 "27.0.1" 时永不相等，
 // 导致 localMatches 恒为空（实测 2026-10-15 线上确为 []）。
 
-const { matchWithLocalData } = require('../scripts/security-scanner');
+const { matchWithLocalData } = require('../dist/services/security-scan');
 const fsp = require('node:fs');
 const nodePath = require('node:path');
 
@@ -448,9 +449,8 @@ test('matchWithLocalData: 平台有多条更新时遍历全部，不只看第一
 // ─── 健壮性修复回归（2026-10-16）────────────────────────────────
 // 三处：摘要/描述解码 HTML 实体、Impact 描述不再被 < 截断、Markdown 渲染裸插套 mdCell
 
-const {
-  decodeEntities, parseDetailPage, generateSecurityMarkdown,
-} = require('../scripts/security-scanner');
+const { decodeEntities, parseDetailPage } = require('../dist/sources/apple-security');
+const { generateSecurityMarkdown } = require('../dist/renderers/security-status');
 
 test('decodeEntities: 剥标签后残留的实体被解码', () => {
   assert.strictEqual(decodeEntities('iOS &amp; iPadOS &lt;27&gt;'), 'iOS & iPadOS <27>');
@@ -491,104 +491,4 @@ test('generateSecurityMarkdown: 摘要/描述里的 | 被转义，不破坏表�
   assert.ok(md.includes('a \\| b'), '摘要中的 | 应被转义');
   assert.ok(md.includes('x \\| y'), '描述中的 | 应被转义');
   assert.ok(!md.includes('\nz'), '描述中的换行应被压成空格');
-});
-
-
-// ─── TypeScript check-updates 纯函数 parity ───────────────────
-const oldCheck = require('../scripts/check-updates');
-
-test('check parity: platform constants and icon mapping', () => {
-  assert.deepStrictEqual(tsPlatforms.ALL_PLATFORMS, oldCheck.ALL_PLATFORMS);
-  for (const name of ['iOS', 'macOS', 'watchOS', 'tvOS', 'visionOS', 'XProtect', 'unknown']) {
-    assert.strictEqual(tsPlatforms.platformIcon(name), oldCheck.platformIcon(name));
-  }
-});
-
-test('check parity: version helpers', () => {
-  for (const v of ['9.9.27.0', '27.0', '27.0.1', '', 'x']) {
-    assert.strictEqual(tsVersion.normalizeVersion(v), oldCheck.normalizeVersion(v));
-    assert.deepStrictEqual(tsVersion.versionToParts(v), oldCheck.versionToParts(v));
-  }
-  const pairs = [
-    [{ version: '27.0', build: 'A' }, { version: '27.0', build: 'B' }],
-    [{ version: '27.1', build: 'A' }, { version: '27.0', build: 'Z' }],
-    [{ version: '27', build: '' }, { version: '27.0', build: 'A' }],
-  ];
-  for (const [a, b] of pairs) {
-    assert.strictEqual(tsVersion.compareUpdatesDesc(a, b), oldCheck.compareUpdatesDesc(a, b));
-  }
-});
-
-test('check parity: update classification and device classification', () => {
-  const cases = [
-    ['27', '1', 'iOS 27', ''],
-    ['27.0', '1', 'iOS 27.0', ''],
-    ['27.0.1', '1', 'iOS 27.0.1', ''],
-    ['27.0', '1', 'Rapid Security Response', ''],
-    ['27.0', '1', 'iOS 27.0', '(a)'],
-  ];
-  for (const args of cases) {
-    assert.strictEqual(tsPmv.classifyUpdate(...args), oldCheck.classifyUpdate(...args));
-  }
-  for (const dev of ['Watch6,1', 'AppleTV6,2', 'AudioAccessory1,1', 'RealityDevice14,1', 'Mac14,2', 'J314s', 'iPhone15,2']) {
-    assert.strictEqual(tsPmv.classifyDevice(dev), oldCheck.classifyDevice(dev));
-  }
-});
-
-test('check parity: pmv parsing on public fixture', () => {
-  const fixture = {
-    PublicAssetSets: {
-      iOS: [
-        { ProductVersion: '27.2', Build: '24C1', PostingDate: '2026-12-01', SupportedDevices: ['iPhone15,2', 'iPad14,1'] },
-        { ProductVersion: '27.1', Build: '24B1', PostingDate: '2026-11-01', SupportedDevices: ['iPhone15,2'] },
-      ],
-      macOS: [{ ProductVersion: '27.1', Build: '24B2', PostingDate: '2026-11-02' }],
-      watchOS: [{ ProductVersion: '27.2', Build: '24C3', PostingDate: '2026-12-02', SupportedDevices: ['Watch6,1'] }],
-    },
-    PublicBackgroundSecurityImprovements: {
-      iOS: [{ ProductVersion: '27.2', ProductVersionExtra: '(a)', Build: '24C9', PostingDate: '2026-12-03', SupportedDevices: ['iPhone15,2'] }],
-    },
-  };
-  const oldResult = oldCheck.parsePmvData(fixture);
-  const tsResult = tsPmv.parsePmvData(fixture);
-  for (const key of ['ios', 'macos', 'watchos', 'tvos', 'visionos']) {
-    assert.deepStrictEqual(tsResult[key], oldResult[key], `${key} should match`);
-  }
-});
-
-test('check parity: mesu plist parser and enrichment', () => {
-  const xml = `<?xml version="1.0"?><plist><dict><key>Assets</key><array><dict><key>OSVersion</key><string>9.9.27.0</string><key>Build</key><string>24C1</string><key>__BaseURL</key><string>https://example.com/</string><key>__RelativePath</key><string>031-1-20261201-x/</string><key>DownloadSize</key><integer>12345</integer></dict></array></dict></plist>`;
-  assert.deepStrictEqual(tsMesu.parsePlist(xml), oldCheck.parsePlist(xml));
-  assert.deepStrictEqual(tsMesu.parseMesuXML(xml, 'ios'), oldCheck.parseMesuXML(xml, 'ios'));
-});
-
-
-test('check parity: change detection seed and new-version behavior', () => {
-  withTmpDir((dir) => {
-    fs.writeFileSync(path.join(dir, 'updates.json'), JSON.stringify({
-      platforms: { ios: { name: 'iOS', updates: [{ version: '27.0', build: '1' }] } },
-      betaUpdates: [{ platform: 'iOS', version: '27.1', betaNumber: 1 }],
-    }));
-    const current = {
-      platforms: {
-        ios: { name: 'iOS', updates: [{ version: '27.0', build: '1' }, { version: '27.1', build: '2' }] },
-        visionos: { name: 'visionOS', updates: [{ version: '1.0', build: '1' }] },
-      },
-      betaUpdates: [
-        { platform: 'iOS', version: '27.1', betaNumber: 1 },
-        { platform: 'iOS', version: '27.1', betaNumber: 2 },
-      ],
-    };
-    assert.deepStrictEqual(tsChanges.detectChanges(current, dir), oldCheck.detectChanges(current, dir));
-  });
-});
-
-test('check parity: history and interval stats', () => {
-  const now = new Date().toISOString();
-  const platform = {
-    updates: [{ platform: 'iOS', version: '27.2', build: '2', firstSeen: now }],
-    _history: [{ platform: 'iOS', version: '27.1', build: '1', firstSeen: new Date(Date.now() - 86400000).toISOString() }],
-  };
-  assert.deepStrictEqual(tsHistory.updateHistory(platform, now), oldCheck.updateHistory(platform, now));
-  assert.deepStrictEqual(tsHistory.computeIntervalStats({ platforms: { ios: platform } }), oldCheck.computeIntervalStats({ platforms: { ios: platform } }));
 });

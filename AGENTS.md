@@ -5,16 +5,14 @@
 GitHub Issue + Telegram 推送、`UPDATE_STATUS.md`、`SECURITY_STATUS.md`、Atom `feed.xml`，同时把新版本上报给
 update-hub，让所有订阅源汇到一个仪表盘。自用项目，当前在线上运行（GitHub Actions 名义每 6 小时执行一次并回写仓库，
 实际有 5~7 小时漂移，见下方「关于 cron 时间」）。
-入口文件：`src/cli/check-updates.ts`（由 `npm run check` 编译后执行；旧 `scripts/check-updates.js` 仅保留为迁移期 parity oracle）。
+入口文件：`src/cli/check-updates.ts`（由 `npm run check` 编译后执行）。
 
 ## 技术栈
-Node.js 22 + CommonJS。运行时仍为零依赖，只用 Node 内置模块加 `fetch` / `curl` fallback；
-TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
+Node.js 22 + TypeScript（CommonJS 输出）。运行时仍为零依赖，只用 Node 内置模块加
+`fetch` / `curl` fallback；开发依赖仅 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
 **不是 Cloudflare Worker**：没有 `wrangler.toml`，没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。
-check、安全扫描、RSS 与 daily digest 主入口已切换到 `src/cli/check-updates.ts`、
-`src/cli/security-scanner.ts`、`src/cli/generate-rss.ts`、`src/cli/daily-digest.ts`。
-`scripts/` 下的 utils、check-updates、security-scanner、generate-rss 与 daily-digest
-保留为迁移期 parity oracle；daily-digest workflow 仍保持禁用。
+全部入口均位于 `src/`：`src/cli/check-updates.ts`、`src/cli/security-scanner.ts`、
+`src/cli/generate-rss.ts`、`src/cli/daily-digest.ts`；daily-digest workflow 仍保持禁用。
 
 ## 常用命令
 - 安装依赖：`npm ci`（仅安装 TypeScript 开发依赖；运行时仍无依赖）
@@ -22,7 +20,7 @@ check、安全扫描、RSS 与 daily digest 主入口已切换到 `src/cli/check
 - 本地开发：`npm run check`（先编译，再执行 `dist/cli/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
-- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 69 个用例）
+- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑 TypeScript 行为测试；当前 62 个用例）
 - 部署：（无）——本项目没有部署动作，见下
 - 其它真实脚本：`npm run security`、`npm run rss`、`npm run digest`（均先编译；`daily-digest` 对应的工作流已手动禁用，见下）
 
