@@ -8,7 +8,7 @@
     "security": "node scripts/security-scanner.js",
     "rss": "node scripts/generate-rss.js",
     "digest": "node scripts/daily-digest.js",
-    "test": "node --test test/logic.test.js"
+    "test": "npm run build && node --test test/logic.test.js test/utils-parity.test.js"
   },
   "keywords": [
     "apple",
