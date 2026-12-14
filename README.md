@@ -103,10 +103,10 @@ npm ci
 # 编译 TypeScript 源码到 dist/
 npm run build
 
-# 检查所有平台（当前仍走旧 JS 入口，后续 PR 切换）
+# 检查所有平台
 npm run check
 
-# 只检查 iOS 和 macOS（当前仍走旧 JS 入口，后续 PR 切换）
+# 只检查 iOS 和 macOS
 PLATFORMS="ios,macos" npm run check
 
 # 指定仓库地址（用于生成链接）
@@ -115,7 +115,7 @@ REPO_URL="https://github.com/你的用户名/apple-update-checker" npm run check
 # 带 Telegram 通知
 TELEGRAM_BOT_TOKEN="token" TELEGRAM_CHAT_ID="chat_id" npm run check
 
-# 扫描安全公告
+# 扫描安全公告（TypeScript CLI）
 npm run security
 
 # 生成 RSS Feed
@@ -133,15 +133,27 @@ npm run rss
 ```
 apple-update-checker/
 ├── src/
-│   └── types.ts             # TypeScript 迁移的共享数据模型（初始阶段）
+│   ├── cli/
+│   │   ├── check-updates.ts       # 系统更新检查入口
+│   │   └── security-scanner.ts    # 安全公告扫描入口
+│   ├── sources/
+│   │   ├── pmv.ts
+│   │   ├── mesu.ts
+│   │   ├── beta.ts
+│   │   ├── xprotect.ts
+│   │   └── apple-security.ts
+│   ├── services/
+│   ├── renderers/
+│   ├── utils/
+│   └── types.ts
 ├── tsconfig.json            # TypeScript 编译配置
 ├── package-lock.json        # TypeScript 开发依赖锁定文件
 ├── scripts/
-│   ├── utils.js              # 共享工具函数（重试、截断、格式化等）
-│   ├── check-updates.js      # 系统更新检查（主源 gdmf/pmv + 辅助 mesu + Beta Dev Docs）
-│   ├── security-scanner.js   # 安全公告扫描（CVE 追踪、release notes）
-│   ├── generate-rss.js       # RSS Feed 生成器（Atom 格式）
-│   └── daily-digest.js       # Update Hub 每日汇总（Telegram 推送）
+│   ├── utils.js              # 迁移期 parity oracle
+│   ├── check-updates.js      # 迁移期 parity oracle
+│   ├── security-scanner.js   # 迁移期 parity oracle
+│   ├── generate-rss.js       # 尚未迁移
+│   └── daily-digest.js       # 尚未迁移
 ├── .github/
 │   └── workflows/
 │       ├── check-update.yml  # 主定时任务（更新检查 + 安全扫描 + RSS）
@@ -168,7 +180,7 @@ apple-update-checker/
 
 1. **XProtect 检测暂不可用** — gdmf/pmv 不含 XProtect 数据，需接入 Pallas AssetAudience
 2. **固件链接覆盖不全** — macOS / visionOS 无公开 mesu feed，Apple TV 4K（型号 A1842 等）不在 mesu feed 中
-3. **security-scanner 依赖 HTML 正则** — Apple 改版会失效，建议后续换官方结构化数据
+3. **安全公告扫描依赖 HTML 正则** — Apple 改版会失效，建议后续换官方结构化数据
 4. **mesu feed ENOBUFS** — 部分环境下 mesu XML feed 的 curl 请求可能因缓冲区溢出失败（不影响主流程，主版本/Build 数据来自 gdmf/pmv）
 
 ## License
