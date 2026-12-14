@@ -41,10 +41,12 @@ export interface IntervalStats {
   history?: number[];
 }
 
+export type HistoryRecord = Pick<UpdateRecord, 'version' | 'build' | 'postingDate' | 'firstSeen'>;
+
 export interface PlatformData {
   name: string;
   updates: UpdateRecord[];
-  _history?: UpdateRecord[];
+  _history?: HistoryRecord[];
   _fetchError?: boolean;
 }
 
@@ -57,7 +59,7 @@ export interface BetaUpdate {
 export interface XProtectRecord {
   name: 'XProtect';
   version: string;
-  date?: string;
+  date?: string | null;
   lastChecked?: string;
 }
 

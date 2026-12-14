@@ -1,6 +1,4 @@
-import type { IntervalStats, PlatformData, UpdateRecord, UpdatesData } from '../types';
-
-export type HistoryRecord = Pick<UpdateRecord, 'version' | 'build' | 'postingDate' | 'firstSeen'>;
+import type { HistoryRecord, IntervalStats, PlatformData, UpdateRecord, UpdatesData } from '../types';
 import { compareUpdatesDesc } from '../domain/version';
 
 export const HISTORY_LIMIT = 20;
@@ -11,7 +9,7 @@ export const HISTORY_LIMIT = 20;
  */
 export function computeIntervalStats(data: Pick<UpdatesData, 'platforms'>): Record<string, IntervalStats> {
   const stats: Record<string, IntervalStats> = {};
-  const dateOf = (u: UpdateRecord): string | undefined => u.postingDate || u.firstSeen;
+  const dateOf = (u: Pick<UpdateRecord, 'postingDate' | 'firstSeen'>): string | undefined => u.postingDate || u.firstSeen;
 
   for (const [key, platform] of Object.entries(data.platforms)) {
     const history = Array.isArray(platform._history) && platform._history.length > 0
@@ -19,7 +17,7 @@ export function computeIntervalStats(data: Pick<UpdatesData, 'platforms'>): Reco
       : platform.updates;
 
     const sorted = [...(history || [])]
-      .filter((u): u is UpdateRecord & { postingDate: string } | UpdateRecord & { firstSeen: string } => Boolean(dateOf(u)))
+      .filter((u): u is (UpdateRecord | HistoryRecord) & ({ postingDate: string } | { firstSeen: string }) => Boolean(dateOf(u)))
       .sort((a, b) => new Date(dateOf(b)!).getTime() - new Date(dateOf(a)!).getTime());
 
     if (sorted.length === 0) continue;

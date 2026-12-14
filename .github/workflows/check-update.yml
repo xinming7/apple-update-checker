@@ -30,6 +30,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install dependencies
+        run: npm ci
+
       # 第一步：检查系统更新（支持平台过滤）
       - name: Check updates
         id: check
@@ -41,7 +44,7 @@ jobs:
           PLATFORMS: ${{ vars.PLATFORMS }}
           REPO_URL: https://github.com/${{ github.repository }}
         run: |
-          OUTPUT=$(node scripts/check-updates.js 2>&1)
+          OUTPUT=$(npm run check 2>&1)
           echo "$OUTPUT"
           if echo "$OUTPUT" | grep -q "NEW UPDATES DETECTED"; then
             echo "has_new_updates=true" >> $GITHUB_OUTPUT

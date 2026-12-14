@@ -1295,6 +1295,12 @@ module.exports = {
   detectChanges,
   HISTORY_LIMIT,
   platformIcon,
+  fetchBetaFromDevDocs,
+  findXProtectEntry,
+  checkXProtectUpdate,
+  formatTelegramMessage,
+  reportToUpdateHub,
+  generateMarkdown,
 };
 
 if (require.main === module) {
