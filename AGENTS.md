@@ -11,9 +11,10 @@ update-hub，让所有订阅源汇到一个仪表盘。自用项目，当前在�
 Node.js 22 + CommonJS。运行时仍为零依赖，只用 Node 内置模块加 `fetch` / `curl` fallback；
 TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
 **不是 Cloudflare Worker**：没有 `wrangler.toml`，没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。
-安全扫描主入口已切换到 `src/cli/security-scanner.ts`；RSS 与 daily digest 仍使用
-`scripts/generate-rss.js`、`scripts/daily-digest.js`。`scripts/utils.js`、
-`scripts/check-updates.js` 与 `scripts/security-scanner.js` 保留为迁移期 parity oracle。
+check、安全扫描与 RSS 主入口已切换到 `src/cli/check-updates.ts`、
+`src/cli/security-scanner.ts`、`src/cli/generate-rss.ts`；daily digest 仍使用
+`scripts/daily-digest.js`。`scripts/utils.js`、`scripts/check-updates.js`、
+`scripts/security-scanner.js` 与 `scripts/generate-rss.js` 保留为迁移期 parity oracle。
 
 ## 常用命令
 - 安装依赖：`npm ci`（仅安装 TypeScript 开发依赖；运行时仍无依赖）
@@ -21,9 +22,9 @@ TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源�
 - 本地开发：`npm run check`（先编译，再执行 `dist/cli/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
-- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 63 个用例）
+- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 66 个用例）
 - 部署：（无）——本项目没有部署动作，见下
-- 其它真实脚本：`npm run security`、`npm run rss`、`npm run digest`（`daily-digest` 对应的工作流已手动禁用，见下）
+- 其它真实脚本：`npm run security`、`npm run rss`（均先编译）、`npm run digest`（`daily-digest` 对应的工作流已手动禁用，见下）
 
 ## 改动流程（用户明确要求）
 **每次改完代码，在 commit / push 之前先告诉用户 `README.md` 要不要更新、具体改哪几行、改成什么，

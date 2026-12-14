@@ -164,7 +164,17 @@ async function main() {
   console.log(`Total entries: ${entryCount}`);
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+module.exports = {
+  REPO_URL,
+  FEED_TITLE,
+  FEED_SUBTITLE,
+  formatDate,
+  generateAtomFeed,
+};
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}

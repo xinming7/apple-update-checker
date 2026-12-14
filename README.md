@@ -118,7 +118,7 @@ TELEGRAM_BOT_TOKEN="token" TELEGRAM_CHAT_ID="chat_id" npm run check
 # 扫描安全公告（TypeScript CLI）
 npm run security
 
-# 生成 RSS Feed
+# 生成 RSS Feed（TypeScript CLI）
 npm run rss
 ```
 
@@ -135,7 +135,8 @@ apple-update-checker/
 ├── src/
 │   ├── cli/
 │   │   ├── check-updates.ts       # 系统更新检查入口
-│   │   └── security-scanner.ts    # 安全公告扫描入口
+│   │   ├── security-scanner.ts    # 安全公告扫描入口
+│   │   └── generate-rss.ts        # Atom Feed 生成入口
 │   ├── sources/
 │   │   ├── pmv.ts
 │   │   ├── mesu.ts
@@ -144,6 +145,9 @@ apple-update-checker/
 │   │   └── apple-security.ts
 │   ├── services/
 │   ├── renderers/
+│   │   ├── update-status.ts
+│   │   ├── security-status.ts
+│   │   └── atom.ts
 │   ├── utils/
 │   └── types.ts
 ├── tsconfig.json            # TypeScript 编译配置
@@ -152,7 +156,7 @@ apple-update-checker/
 │   ├── utils.js              # 迁移期 parity oracle
 │   ├── check-updates.js      # 迁移期 parity oracle
 │   ├── security-scanner.js   # 迁移期 parity oracle
-│   ├── generate-rss.js       # 尚未迁移
+│   ├── generate-rss.js       # 迁移期 parity oracle
 │   └── daily-digest.js       # 尚未迁移
 ├── .github/
 │   └── workflows/
