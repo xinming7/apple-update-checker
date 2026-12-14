@@ -120,6 +120,9 @@ npm run security
 
 # 生成 RSS Feed（TypeScript CLI）
 npm run rss
+
+# 手动发送每日汇总（TypeScript CLI；对应 workflow 仍禁用）
+npm run digest
 ```
 
 > GitHub Actions 环境中 `REPO_URL` 自动从 `github.repository` 注入，本地运行需手动设置。
@@ -136,7 +139,8 @@ apple-update-checker/
 │   ├── cli/
 │   │   ├── check-updates.ts       # 系统更新检查入口
 │   │   ├── security-scanner.ts    # 安全公告扫描入口
-│   │   └── generate-rss.ts        # Atom Feed 生成入口
+│   │   ├── generate-rss.ts        # Atom Feed 生成入口
+│   │   └── daily-digest.ts        # 每日汇总入口（workflow 仍禁用）
 │   ├── sources/
 │   │   ├── pmv.ts
 │   │   ├── mesu.ts
@@ -144,6 +148,12 @@ apple-update-checker/
 │   │   ├── xprotect.ts
 │   │   └── apple-security.ts
 │   ├── services/
+│   │   ├── change-detector.ts
+│   │   ├── history.ts
+│   │   ├── notifier.ts
+│   │   ├── update-hub.ts
+│   │   ├── security-scan.ts
+│   │   └── daily-digest.ts
 │   ├── renderers/
 │   │   ├── update-status.ts
 │   │   ├── security-status.ts
@@ -157,7 +167,7 @@ apple-update-checker/
 │   ├── check-updates.js      # 迁移期 parity oracle
 │   ├── security-scanner.js   # 迁移期 parity oracle
 │   ├── generate-rss.js       # 迁移期 parity oracle
-│   └── daily-digest.js       # 尚未迁移
+│   └── daily-digest.js       # 迁移期 parity oracle
 ├── .github/
 │   └── workflows/
 │       ├── check-update.yml  # 主定时任务（更新检查 + 安全扫描 + RSS）

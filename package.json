@@ -7,8 +7,8 @@
     "check": "npm run build && node dist/cli/check-updates.js",
     "security": "npm run build && node dist/cli/security-scanner.js",
     "rss": "npm run build && node dist/cli/generate-rss.js",
-    "digest": "node scripts/daily-digest.js",
-    "test": "npm run build && node --test test/logic.test.js test/utils-parity.test.js test/check-cli-parity.test.js test/security-parity.test.js test/rss-parity.test.js"
+    "digest": "npm run build && node dist/cli/daily-digest.js",
+    "test": "npm run build && node --test test/logic.test.js test/utils-parity.test.js test/check-cli-parity.test.js test/security-parity.test.js test/rss-parity.test.js test/digest-parity.test.js"
   },
   "keywords": [
     "apple",

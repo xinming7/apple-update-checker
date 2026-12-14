@@ -21,10 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install dependencies
+        run: npm ci
       - name: Send daily digest via Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           UPDATE_HUB_URL: ${{ secrets.UPDATE_HUB_URL }}
           UPDATE_HUB_TOKEN: ${{ secrets.UPDATE_HUB_TOKEN }}
-        run: node scripts/daily-digest.js
+        run: npm run digest
