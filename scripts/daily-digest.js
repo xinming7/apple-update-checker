@@ -100,4 +100,16 @@ async function main() {
   console.log('Telegram sent successfully.');
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+module.exports = {
+  HUB_URL,
+  HUB_TOKEN,
+  TG_TOKEN,
+  CHAT_ID,
+  fetchDigest,
+  formatMessage,
+  sendTelegram,
+};
+
+if (require.main === module) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}

@@ -11,10 +11,10 @@ update-hub，让所有订阅源汇到一个仪表盘。自用项目，当前在�
 Node.js 22 + CommonJS。运行时仍为零依赖，只用 Node 内置模块加 `fetch` / `curl` fallback；
 TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
 **不是 Cloudflare Worker**：没有 `wrangler.toml`，没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。
-check、安全扫描与 RSS 主入口已切换到 `src/cli/check-updates.ts`、
-`src/cli/security-scanner.ts`、`src/cli/generate-rss.ts`；daily digest 仍使用
-`scripts/daily-digest.js`。`scripts/utils.js`、`scripts/check-updates.js`、
-`scripts/security-scanner.js` 与 `scripts/generate-rss.js` 保留为迁移期 parity oracle。
+check、安全扫描、RSS 与 daily digest 主入口已切换到 `src/cli/check-updates.ts`、
+`src/cli/security-scanner.ts`、`src/cli/generate-rss.ts`、`src/cli/daily-digest.ts`。
+`scripts/` 下的 utils、check-updates、security-scanner、generate-rss 与 daily-digest
+保留为迁移期 parity oracle；daily-digest workflow 仍保持禁用。
 
 ## 常用命令
 - 安装依赖：`npm ci`（仅安装 TypeScript 开发依赖；运行时仍无依赖）
@@ -22,9 +22,9 @@ check、安全扫描与 RSS 主入口已切换到 `src/cli/check-updates.ts`、
 - 本地开发：`npm run check`（先编译，再执行 `dist/cli/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
-- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 66 个用例）
+- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 69 个用例）
 - 部署：（无）——本项目没有部署动作，见下
-- 其它真实脚本：`npm run security`、`npm run rss`（均先编译）、`npm run digest`（`daily-digest` 对应的工作流已手动禁用，见下）
+- 其它真实脚本：`npm run security`、`npm run rss`、`npm run digest`（均先编译；`daily-digest` 对应的工作流已手动禁用，见下）
 
 ## 改动流程（用户明确要求）
 **每次改完代码，在 commit / push 之前先告诉用户 `README.md` 要不要更新、具体改哪几行、改成什么，
@@ -47,7 +47,7 @@ check、安全扫描与 RSS 主入口已切换到 `src/cli/check-updates.ts`、
   最后把 `data/`、`UPDATE_STATUS.md`、`SECURITY_STATUS.md`、`feed.xml` 以
   `chore: update Apple system info [date]` 提交回 `main`。
 - `.github/workflows/daily-digest.yml`（**已手动禁用 `disabled_manually`**，2026-09-25 后无运行）：
-  `cron '0 12 * * *'` + `workflow_dispatch`，跑 `scripts/daily-digest.js` 拉 update-hub 的
+  `cron '0 12 * * *'` + `workflow_dispatch`，安装依赖后跑 `npm run digest` 拉 update-hub 的
   `/api/daily-digest` 再推 Telegram。禁用原因是与 update-hub 自己的 digest 重复推送
   （见下方坑列表那条「两条链路」）。要改回这里推，先在 GitHub 上重新启用。
 仓库 Secret：`TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`，可选 `UPDATE_HUB_URL`、`UPDATE_HUB_TOKEN`；
