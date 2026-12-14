@@ -21,7 +21,7 @@ TypeScript 对照实现在 `src/utils/`，最终入口将迁到 `src/cli/*.ts`�
 - 本地开发：`npm run check`（当前 = `node scripts/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
-- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 46 个用例）
+- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 53 个用例）
 - 部署：（无）——本项目没有部署动作，见下
 - 其它真实脚本：`npm run security`、`npm run rss`、`npm run digest`（`daily-digest` 对应的工作流已手动禁用，见下）
 
