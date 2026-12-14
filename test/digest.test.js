@@ -1,12 +1,8 @@
 /**
- * daily-digest TypeScript 迁移 parity。
- * 旧脚本在 require 时缓存环境变量，因此这里固定 HUB_URL 后比较消息正文。
+ * TypeScript daily digest behavior tests.
  */
 const test = require('node:test');
 const assert = require('node:assert');
-
-process.env.UPDATE_HUB_URL = 'https://hub.example.com/';
-const oldDigest = require('../scripts/daily-digest');
 const digestService = require('../dist/services/daily-digest');
 
 const sample = {
@@ -29,28 +25,19 @@ const sample = {
   ],
 };
 
-test('digest parity: message formatting', () => {
-  assert.strictEqual(
-    digestService.formatDailyDigestMessage(sample, 'https://hub.example.com'),
-    oldDigest.formatMessage(sample),
-  );
+test('digest: formats counts, projects, updates and links', () => {
+  const msg = digestService.formatDailyDigestMessage(sample, 'https://hub.example.com');
+  assert.match(msg, /Update Hub 每日汇总/);
+  assert.match(msg, /📅 2026-12-15/);
+  assert.match(msg, /🔵 3 变更 · 🔴 1 异常 · 🟢 3 正常/);
+  assert.match(msg, /iOS 27\.3 <code>v27\.3<\/code>/);
+  assert.match(msg, /https:\/\/example\.com\/ios/);
+  assert.ok(!msg.includes('javascript:'));
+  assert.match(msg, /\.\.\. 还有 1 条/);
+  assert.match(msg, /CVE &lt;test&gt; &amp; fix/);
 });
 
-test('digest parity: empty projects and no stats', () => {
-  const cases = [
-    { total: 0, date: '2026-12-15' },
-    { total: 2, date: '2026-12-15', projects: [] },
-    { total: 1, projects: [{ icon: '', label: '', count: 1, updates: [] }] },
-  ];
-  for (const item of cases) {
-    assert.strictEqual(
-      digestService.formatDailyDigestMessage(item, 'https://hub.example.com'),
-      oldDigest.formatMessage(item),
-    );
-  }
-});
-
-test('digest parity: config parsing', () => {
+test('digest: config trims trailing slashes and reads credentials', () => {
   const saved = {
     UPDATE_HUB_URL: process.env.UPDATE_HUB_URL,
     UPDATE_HUB_TOKEN: process.env.UPDATE_HUB_TOKEN,
@@ -62,11 +49,12 @@ test('digest parity: config parsing', () => {
   process.env.TELEGRAM_BOT_TOKEN = 'tg-token';
   process.env.TELEGRAM_CHAT_ID = 'chat';
   try {
-    const cfg = digestService.readDailyDigestConfig();
-    assert.strictEqual(cfg.hubUrl, 'https://hub.example.com');
-    assert.strictEqual(cfg.hubToken, 'hub-token');
-    assert.strictEqual(cfg.telegramToken, 'tg-token');
-    assert.strictEqual(cfg.chatId, 'chat');
+    assert.deepStrictEqual(digestService.readDailyDigestConfig(), {
+      hubUrl: 'https://hub.example.com',
+      hubToken: 'hub-token',
+      telegramToken: 'tg-token',
+      chatId: 'chat',
+    });
   } finally {
     for (const [key, value] of Object.entries(saved)) {
       if (value === undefined) delete process.env[key];

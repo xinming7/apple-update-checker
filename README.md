@@ -115,13 +115,13 @@ REPO_URL="https://github.com/你的用户名/apple-update-checker" npm run check
 # 带 Telegram 通知
 TELEGRAM_BOT_TOKEN="token" TELEGRAM_CHAT_ID="chat_id" npm run check
 
-# 扫描安全公告（TypeScript CLI）
+# 扫描安全公告
 npm run security
 
-# 生成 RSS Feed（TypeScript CLI）
+# 生成 RSS Feed
 npm run rss
 
-# 手动发送每日汇总（TypeScript CLI；对应 workflow 仍禁用）
+# 手动发送每日汇总（对应 workflow 仍禁用）
 npm run digest
 ```
 
@@ -162,12 +162,6 @@ apple-update-checker/
 │   └── types.ts
 ├── tsconfig.json            # TypeScript 编译配置
 ├── package-lock.json        # TypeScript 开发依赖锁定文件
-├── scripts/
-│   ├── utils.js              # 迁移期 parity oracle
-│   ├── check-updates.js      # 迁移期 parity oracle
-│   ├── security-scanner.js   # 迁移期 parity oracle
-│   ├── generate-rss.js       # 迁移期 parity oracle
-│   └── daily-digest.js       # 迁移期 parity oracle
 ├── .github/
 │   └── workflows/
 │       ├── check-update.yml  # 主定时任务（更新检查 + 安全扫描 + RSS）
