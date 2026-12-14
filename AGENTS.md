@@ -5,17 +5,19 @@
 GitHub Issue + Telegram 推送、`UPDATE_STATUS.md`、`SECURITY_STATUS.md`、Atom `feed.xml`，同时把新版本上报给
 update-hub，让所有订阅源汇到一个仪表盘。自用项目，当前在线上运行（GitHub Actions 名义每 6 小时执行一次并回写仓库，
 实际有 5~7 小时漂移，见下方「关于 cron 时间」）。
-入口文件：`scripts/check-updates.js`。
+当前入口文件：`scripts/check-updates.js`（TypeScript 迁移期间暂不切换，最终将迁到 `src/cli/check-updates.ts`）。
 
 ## 技术栈
-Node.js 22 + 纯 JavaScript（CommonJS），零运行时依赖（`package.json` 无 `dependencies` / `devDependencies`），
-只用 Node 内置模块加 `fetch` / `curl` fallback。**不是 Cloudflare Worker**：没有 `wrangler.toml`，
-没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。辅助入口：`scripts/security-scanner.js`、
-`scripts/generate-rss.js`、`scripts/daily-digest.js`、`scripts/utils.js`。
+Node.js 22 + CommonJS。运行时仍为零依赖，只用 Node 内置模块加 `fetch` / `curl` fallback；
+TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
+**不是 Cloudflare Worker**：没有 `wrangler.toml`，没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。
+当前辅助入口仍为 `scripts/security-scanner.js`、`scripts/generate-rss.js`、
+`scripts/daily-digest.js`、`scripts/utils.js`；最终入口将迁到 `src/cli/*.ts`。
 
 ## 常用命令
-- 安装依赖：零依赖，无需安装
-- 本地开发：`npm run check`（= `node scripts/check-updates.js`）。以下环境变量均为可选：
+- 安装依赖：`npm ci`（仅安装 TypeScript 开发依赖；运行时仍无依赖）
+- 构建：`npm run build`（= `tsc -p tsconfig.json`）
+- 本地开发：`npm run check`（当前 = `node scripts/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
 - 测试：`npm test`（= `node --test test/logic.test.js`，42 个用例，用 Node 内置 test runner，零依赖）
