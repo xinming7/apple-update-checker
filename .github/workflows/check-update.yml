@@ -65,7 +65,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          OUTPUT=$(node scripts/security-scanner.js 2>&1)
+          OUTPUT=$(npm run security 2>&1)
           echo "$OUTPUT"
           if echo "$OUTPUT" | grep -q "SECURITY SCAN DEGRADED"; then
             echo "### ⚠️ 安全公告解析失败，已保留上次有效数据" >> $GITHUB_STEP_SUMMARY

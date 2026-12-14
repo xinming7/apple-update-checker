@@ -11,9 +11,9 @@ update-hub，让所有订阅源汇到一个仪表盘。自用项目，当前在�
 Node.js 22 + CommonJS。运行时仍为零依赖，只用 Node 内置模块加 `fetch` / `curl` fallback；
 TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
 **不是 Cloudflare Worker**：没有 `wrangler.toml`，没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。
-当前辅助入口仍为 `scripts/security-scanner.js`、`scripts/generate-rss.js`、
-`scripts/daily-digest.js`、`scripts/utils.js`；`scripts/utils.js` 与 check-updates
-的纯函数/服务已有 TypeScript 实现，check 主入口已切换到 `src/cli/check-updates.ts`。
+安全扫描主入口已切换到 `src/cli/security-scanner.ts`；RSS 与 daily digest 仍使用
+`scripts/generate-rss.js`、`scripts/daily-digest.js`。`scripts/utils.js`、
+`scripts/check-updates.js` 与 `scripts/security-scanner.js` 保留为迁移期 parity oracle。
 
 ## 常用命令
 - 安装依赖：`npm ci`（仅安装 TypeScript 开发依赖；运行时仍无依赖）
@@ -21,7 +21,7 @@ TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源�
 - 本地开发：`npm run check`（先编译，再执行 `dist/cli/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
-- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 58 个用例）
+- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 63 个用例）
 - 部署：（无）——本项目没有部署动作，见下
 - 其它真实脚本：`npm run security`、`npm run rss`、`npm run digest`（`daily-digest` 对应的工作流已手动禁用，见下）
 
@@ -57,7 +57,7 @@ TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源�
 - 主数据源 `https://gdmf.apple.com/v2/pmv` 必须保留 `curlFallback: true`——Node fetch 不信任 Apple CDN
   证书链，去掉 fallback 会直接抓不到数据。XProtect 检查**永远不可用**（需要 Apple Pallas 的
   `AssetAudience`），代码只记日志跳过，不是待修 bug。
-- `security-scanner.js` 靠正则解析 `https://support.apple.com/en-us/100100` 的 HTML 并逐个跟进公告页，
+- 安全扫描（`src/cli/security-scanner.ts`）靠正则解析 `https://support.apple.com/en-us/100100` 的 HTML 并逐个跟进公告页，
   Apple 一改版它会解析不出条目。已加护栏：零条目时**保留上一份公告文件**并打印
   `=== SECURITY SCAN DEGRADED ===`，`check-update.yml` 检测到该字样会写进 Step Summary 告警
   （故意不 exit 非零，避免整条工作流失败）。mesu plist 抓取在部分环境会撞 `ENOBUFS` 类缓冲溢出

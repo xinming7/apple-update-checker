@@ -93,6 +93,7 @@ export interface SecurityMatch {
   build?: string;
   cveCount: number;
   securityUrl: string;
+  securityTitle?: string;
 }
 
 export interface SecurityData {
@@ -101,6 +102,11 @@ export interface SecurityData {
   recentDetails: SecurityDetail[];
   localMatches: SecurityMatch[];
   entries: SecurityEntry[];
+}
+
+export interface SecurityScanResult {
+  data: SecurityData;
+  degraded: boolean;
 }
 
 export interface AppConfig {

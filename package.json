@@ -5,10 +5,10 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "npm run build && node dist/cli/check-updates.js",
-    "security": "node scripts/security-scanner.js",
+    "security": "npm run build && node dist/cli/security-scanner.js",
     "rss": "node scripts/generate-rss.js",
     "digest": "node scripts/daily-digest.js",
-    "test": "npm run build && node --test test/logic.test.js test/utils-parity.test.js test/check-cli-parity.test.js"
+    "test": "npm run build && node --test test/logic.test.js test/utils-parity.test.js test/check-cli-parity.test.js test/security-parity.test.js"
   },
   "keywords": [
     "apple",
