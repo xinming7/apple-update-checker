@@ -1,6 +1,6 @@
 # Apple 安全更新追踪
 
-> 最后扫描: 2026/12/14 10:49:00
+> 最后扫描: 2026/12/15 07:45:44
 
 > 数据来源: [Apple Security Updates](https://support.apple.com/en-us/100100)
 
@@ -8,78 +8,86 @@
 
 | 平台 | 版本 | CVE 数量 | 安全公告 |
 |------|------|----------|----------|
-| iOS | 27.3 | 163 | [查看](https://support.apple.com/en-us/149034) |
-| macOS | 27.2.1 | 8 | [查看](https://support.apple.com/en-us/149718) |
-| watchOS | 27.2.1 | 9 | [查看](https://support.apple.com/en-us/149722) |
-| tvOS | 27.2.1 | 7 | [查看](https://support.apple.com/en-us/149721) |
-| visionOS | 27.2.1 | 9 | [查看](https://support.apple.com/en-us/149724) |
+| iOS | 27.3 | 137 | [查看](https://support.apple.com/en-us/150141) |
+| macOS | 27.3 | 268 | [查看](https://support.apple.com/en-us/150143) |
+| watchOS | 27.3 | 61 | [查看](https://support.apple.com/en-us/150147) |
+| tvOS | 27.3 | 74 | [查看](https://support.apple.com/en-us/150146) |
+| visionOS | 27.3 | 117 | [查看](https://support.apple.com/en-us/150148) |
 
 ## 📋 最近安全公告详情
 
-### tvOS 27.2.1
-
-- **平台**: tvOS
-- **版本**: 27.2.1
-- **发布日期**: 13 Nov 2026
-- **CVE 数量**: 7
-- **详情**: [https://support.apple.com/en-us/149721](https://support.apple.com/en-us/149721)
-
-**摘要**: Available for: Apple TV 4K 2nd generation and later
-
-**CVE 列表**:
-- CVE-2026-113968
-- CVE-2026-113963
-- CVE-2026-113970
-- CVE-2026-111497
-- CVE-2026-113965
-- CVE-2026-113964
-- CVE-2026-113969
-
-### HomeView Software Version 27.2
-
-- **平台**: Unknown
-- **版本**: 27.2
-- **发布日期**: 12 Nov 2026
-- **CVE 数量**: 9
-- **详情**: [https://support.apple.com/en-us/149851](https://support.apple.com/en-us/149851)
-
-**摘要**: Available for: Apple HomeView
-
-**CVE 列表**:
-- CVE-2026-113968
-- CVE-2026-113963
-- CVE-2026-113970
-- CVE-2026-111497
-- CVE-2026-113965
-- CVE-2026-113964
-- CVE-2026-113961
-- CVE-2026-113960
-- CVE-2026-113969
-
-### iOS 27.2.1 and iPadOS 27.2.1
+### iOS 27.3 and iPadOS 27.3
 
 - **平台**: iOS
-- **版本**: 27.2.1
-- **发布日期**: 09 Nov 2026
-- **CVE 数量**: 9
-- **详情**: [https://support.apple.com/en-us/149715](https://support.apple.com/en-us/149715)
+- **版本**: 27.3
+- **发布日期**: 14 Dec 2026
+- **CVE 数量**: 137
+- **详情**: [https://support.apple.com/en-us/150141](https://support.apple.com/en-us/150141)
 
 **摘要**: Available for: iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later
 
 **CVE 列表**:
-- CVE-2026-113968
-- CVE-2026-113963
-- CVE-2026-113970
-- CVE-2026-111497
-- CVE-2026-113965
-- CVE-2026-113964
-- CVE-2026-113961
-- CVE-2026-113960
-- CVE-2026-113969
+- CVE-2026-113919
+- CVE-2026-145419
+- CVE-2026-132547
+- CVE-2026-145399
+- CVE-2026-113928
+- CVE-2026-132385
+- CVE-2026-132404
+- CVE-2026-145386
+- CVE-2026-132465
+- CVE-2026-113923
+- ... 还有 40 个
+
+### iOS 26.7.4 and iPadOS 26.7.4
+
+- **平台**: iOS
+- **版本**: 26.7.4
+- **发布日期**: 14 Dec 2026
+- **CVE 数量**: 97
+- **详情**: [https://support.apple.com/en-us/150142](https://support.apple.com/en-us/150142)
+
+**摘要**: Available for: iPhone 11 and later, iPad Pro 12.9-inch 3rd generation and later, iPad Pro 11-inch 1st generation and later, iPad Air 3rd generation and later, iPad 8th generation and later, and iPad mini 5th generation and later
+
+**CVE 列表**:
+- CVE-2026-145419
+- CVE-2026-113928
+- CVE-2026-132404
+- CVE-2026-65387
+- CVE-2026-132424
+- CVE-2026-132427
+- CVE-2026-132426
+- CVE-2026-132350
+- CVE-2026-132349
+- CVE-2026-132485
+- ... 还有 40 个
+
+### macOS Golden Gate 27.3
+
+- **平台**: macOS
+- **版本**: 27.3
+- **发布日期**: 14 Dec 2026
+- **CVE 数量**: 268
+- **详情**: [https://support.apple.com/en-us/150143](https://support.apple.com/en-us/150143)
+
+**摘要**: Available for: macOS Golden Gate
+
+**CVE 列表**:
+- CVE-2026-132306
+- CVE-2026-132410
+- CVE-2026-113928
+- CVE-2026-132454
+- CVE-2026-145376
+- CVE-2026-132554
+- CVE-2026-132404
+- CVE-2026-145386
+- CVE-2026-132465
+- CVE-2026-113923
+- ... 还有 40 个
 
 ## 📚 完整安全公告索引
 
-共 281 条记录
+共 292 条记录
 
 ---
 *此文件由 GitHub Actions 自动更新*

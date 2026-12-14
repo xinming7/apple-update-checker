@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-14T02:49:00.097Z",
+  "lastChecked": "2026-12-14T23:45:39.917Z",
   "platforms": {
     "ios": {
       "name": "iOS",
@@ -13,16 +13,6 @@
           "_updateType": "minor",
           "_firmwareUrls": {},
           "firstSeen": "2026-12-11T04:56:05.800Z"
-        },
-        {
-          "platform": "iOS",
-          "version": "27.2.1",
-          "build": "24B92034",
-          "postingDate": "2026-11-12",
-          "title": "iOS 27.2.1",
-          "_updateType": "minor",
-          "_firmwareUrls": {},
-          "firstSeen": "2026-12-03T14:02:14.514Z"
         }
       ],
       "_history": [
@@ -93,16 +83,22 @@
       "updates": [
         {
           "platform": "macOS",
-          "version": "27.2.1",
-          "build": "26B8132",
-          "postingDate": "2026-11-16",
-          "title": "macOS 27.2.1",
+          "version": "27.3",
+          "build": "26C62",
+          "postingDate": "2026-12-14",
+          "title": "macOS 27.3",
           "_updateType": "minor",
           "_firmwareUrls": {},
-          "firstSeen": "2026-11-10T00:56:24.948Z"
+          "firstSeen": "2026-12-14T23:45:39.917Z"
         }
       ],
       "_history": [
+        {
+          "version": "27.3",
+          "build": "26C62",
+          "postingDate": "2026-12-14",
+          "firstSeen": "2026-12-14T23:45:39.917Z"
+        },
         {
           "version": "27.2.1",
           "build": "26B8132",
@@ -134,16 +130,22 @@
       "updates": [
         {
           "platform": "watchOS",
-          "version": "27.2.1",
-          "build": "24S6132",
-          "postingDate": "2026-11-09",
-          "title": "watchOS 27.2.1",
+          "version": "27.3",
+          "build": "24S6310",
+          "postingDate": "2026-12-14",
+          "title": "watchOS 27.3",
           "_updateType": "minor",
           "_firmwareUrls": {},
-          "firstSeen": "2026-11-10T00:56:24.948Z"
+          "firstSeen": "2026-12-14T23:45:39.917Z"
         }
       ],
       "_history": [
+        {
+          "version": "27.3",
+          "build": "24S6310",
+          "postingDate": "2026-12-14",
+          "firstSeen": "2026-12-14T23:45:39.917Z"
+        },
         {
           "version": "27.2.1",
           "build": "24S6132",
@@ -169,16 +171,22 @@
       "updates": [
         {
           "platform": "tvOS",
-          "version": "27.2.1",
-          "build": "24K6157",
-          "postingDate": "2026-11-18",
-          "title": "tvOS 27.2.1",
+          "version": "27.3",
+          "build": "24K6312",
+          "postingDate": "2026-12-14",
+          "title": "tvOS 27.3",
           "_updateType": "minor",
           "_firmwareUrls": {},
-          "firstSeen": "2026-11-13T22:58:52.306Z"
+          "firstSeen": "2026-12-14T23:45:39.917Z"
         }
       ],
       "_history": [
+        {
+          "version": "27.3",
+          "build": "24K6312",
+          "postingDate": "2026-12-14",
+          "firstSeen": "2026-12-14T23:45:39.917Z"
+        },
         {
           "version": "27.2.1",
           "build": "24K6157",
@@ -210,16 +218,22 @@
       "updates": [
         {
           "platform": "visionOS",
-          "version": "27.2.1",
-          "build": "24N6124",
-          "postingDate": "2026-11-16",
-          "title": "visionOS 27.2.1",
+          "version": "27.3",
+          "build": "24N6311",
+          "postingDate": "2026-12-14",
+          "title": "visionOS 27.3",
           "_updateType": "minor",
           "_firmwareUrls": {},
-          "firstSeen": "2026-11-10T00:56:24.948Z"
+          "firstSeen": "2026-12-14T23:45:39.917Z"
         }
       ],
       "_history": [
+        {
+          "version": "27.3",
+          "build": "24N6311",
+          "postingDate": "2026-12-14",
+          "firstSeen": "2026-12-14T23:45:39.917Z"
+        },
         {
           "version": "27.2.1",
           "build": "24N6124",
@@ -257,35 +271,39 @@
       ]
     },
     "macos": {
-      "avgDays": 14,
-      "daysSinceLast": 35,
+      "avgDays": 19,
+      "daysSinceLast": 0,
       "history": [
+        35,
         4,
         10,
         28
       ]
     },
     "watchos": {
-      "avgDays": 21,
-      "daysSinceLast": 35,
+      "avgDays": 26,
+      "daysSinceLast": 0,
       "history": [
+        35,
         14,
         28
       ]
     },
     "tvos": {
-      "avgDays": 13,
-      "daysSinceLast": 31,
+      "avgDays": 18,
+      "daysSinceLast": 0,
       "history": [
+        31,
         11,
         7,
         21
       ]
     },
     "visionos": {
-      "avgDays": 18,
-      "daysSinceLast": 35,
+      "avgDays": 23,
+      "daysSinceLast": 0,
       "history": [
+        35,
         14,
         21
       ]
