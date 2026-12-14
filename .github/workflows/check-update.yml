@@ -76,7 +76,7 @@ jobs:
       - name: Generate RSS Feed
         env:
           REPO_URL: https://github.com/${{ github.repository }}
-        run: node scripts/generate-rss.js
+        run: npm run rss
 
       # 第四步：创建 Issue
       - name: Create Issue for new updates
