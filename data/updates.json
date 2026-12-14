@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-13T07:10:02.677Z",
+  "lastChecked": "2026-12-14T02:49:00.097Z",
   "platforms": {
     "ios": {
       "name": "iOS",
@@ -244,7 +244,7 @@
   "_intervalStats": {
     "ios": {
       "avgDays": 7,
-      "daysSinceLast": 3,
+      "daysSinceLast": 4,
       "history": [
         8,
         14,
@@ -258,7 +258,7 @@
     },
     "macos": {
       "avgDays": 14,
-      "daysSinceLast": 34,
+      "daysSinceLast": 35,
       "history": [
         4,
         10,
@@ -267,7 +267,7 @@
     },
     "watchos": {
       "avgDays": 21,
-      "daysSinceLast": 34,
+      "daysSinceLast": 35,
       "history": [
         14,
         28
@@ -275,7 +275,7 @@
     },
     "tvos": {
       "avgDays": 13,
-      "daysSinceLast": 30,
+      "daysSinceLast": 31,
       "history": [
         11,
         7,
@@ -284,7 +284,7 @@
     },
     "visionos": {
       "avgDays": 18,
-      "daysSinceLast": 34,
+      "daysSinceLast": 35,
       "history": [
         14,
         21
