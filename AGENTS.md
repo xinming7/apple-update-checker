@@ -5,23 +5,23 @@
 GitHub Issue + Telegram 推送、`UPDATE_STATUS.md`、`SECURITY_STATUS.md`、Atom `feed.xml`，同时把新版本上报给
 update-hub，让所有订阅源汇到一个仪表盘。自用项目，当前在线上运行（GitHub Actions 名义每 6 小时执行一次并回写仓库，
 实际有 5~7 小时漂移，见下方「关于 cron 时间」）。
-当前入口文件：`scripts/check-updates.js`（TypeScript 迁移期间暂不切换，最终将迁到 `src/cli/check-updates.ts`）。
+入口文件：`src/cli/check-updates.ts`（由 `npm run check` 编译后执行；旧 `scripts/check-updates.js` 仅保留为迁移期 parity oracle）。
 
 ## 技术栈
 Node.js 22 + CommonJS。运行时仍为零依赖，只用 Node 内置模块加 `fetch` / `curl` fallback；
 TypeScript 迁移期间允许开发依赖 `typescript` 和 `@types/node`，源码编译后以普通 JS 运行。
 **不是 Cloudflare Worker**：没有 `wrangler.toml`，没有任何 CF 绑定，全部逻辑跑在 GitHub Actions 上。
 当前辅助入口仍为 `scripts/security-scanner.js`、`scripts/generate-rss.js`、
-`scripts/daily-digest.js`、`scripts/utils.js`；`scripts/utils.js` 已有等价的
-TypeScript 对照实现在 `src/utils/`，最终入口将迁到 `src/cli/*.ts`。
+`scripts/daily-digest.js`、`scripts/utils.js`；`scripts/utils.js` 与 check-updates
+的纯函数/服务已有 TypeScript 实现，check 主入口已切换到 `src/cli/check-updates.ts`。
 
 ## 常用命令
 - 安装依赖：`npm ci`（仅安装 TypeScript 开发依赖；运行时仍无依赖）
 - 构建：`npm run build`（= `tsc -p tsconfig.json`）
-- 本地开发：`npm run check`（当前 = `node scripts/check-updates.js`）。以下环境变量均为可选：
+- 本地开发：`npm run check`（先编译，再执行 `dist/cli/check-updates.js`）。以下环境变量均为可选：
   `PLATFORMS` 过滤平台；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 不配则跳过 Telegram；
   `UPDATE_HUB_URL` / `UPDATE_HUB_TOKEN` 不配则跳过上报；`REPO_URL` 影响生成产物里的链接
-- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 53 个用例）
+- 测试：`npm test`（先编译，再用 Node 内置 test runner 跑原有逻辑测试与 TypeScript 对照测试；当前 58 个用例）
 - 部署：（无）——本项目没有部署动作，见下
 - 其它真实脚本：`npm run security`、`npm run rss`、`npm run digest`（`daily-digest` 对应的工作流已手动禁用，见下）
 
@@ -41,7 +41,7 @@ TypeScript 对照实现在 `src/utils/`，最终入口将迁到 `src/cli/*.ts`�
 
 - `.github/workflows/check-update.yml`（active）：`schedule: cron '0 18,0,6,12 * * *'`
   （名义每 6 小时）+ `workflow_dispatch`；
-  `concurrency: check-apple-updates`；权限 `contents: write, issues: write`。依次跑 check → security → rss，
+  `concurrency: check-apple-updates`；权限 `contents: write, issues: write`。安装依赖后依次跑 check → security → rss，
   检测到新版本（输出含 `NEW UPDATES DETECTED`）时用 `actions/github-script` 建 Issue（同名去重），
   最后把 `data/`、`UPDATE_STATUS.md`、`SECURITY_STATUS.md`、`feed.xml` 以
   `chore: update Apple system info [date]` 提交回 `main`。
