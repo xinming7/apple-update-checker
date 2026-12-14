@@ -97,23 +97,29 @@ gdmf/pmv 不含 XProtect 数据，需接入 Pallas（`gdmf/v2/assets` + `XProtec
 ## 本地测试
 
 ```bash
-# 检查所有平台
-node scripts/check-updates.js
+# 首次本地运行 / CI 安装开发依赖
+npm ci
 
-# 只检查 iOS 和 macOS
-PLATFORMS="ios,macos" node scripts/check-updates.js
+# 编译 TypeScript 源码到 dist/
+npm run build
+
+# 检查所有平台（当前仍走旧 JS 入口，后续 PR 切换）
+npm run check
+
+# 只检查 iOS 和 macOS（当前仍走旧 JS 入口，后续 PR 切换）
+PLATFORMS="ios,macos" npm run check
 
 # 指定仓库地址（用于生成链接）
-REPO_URL="https://github.com/你的用户名/apple-update-checker" node scripts/check-updates.js
+REPO_URL="https://github.com/你的用户名/apple-update-checker" npm run check
 
 # 带 Telegram 通知
-TELEGRAM_BOT_TOKEN="token" TELEGRAM_CHAT_ID="chat_id" node scripts/check-updates.js
+TELEGRAM_BOT_TOKEN="token" TELEGRAM_CHAT_ID="chat_id" npm run check
 
 # 扫描安全公告
-node scripts/security-scanner.js
+npm run security
 
 # 生成 RSS Feed
-node scripts/generate-rss.js
+npm run rss
 ```
 
 > GitHub Actions 环境中 `REPO_URL` 自动从 `github.repository` 注入，本地运行需手动设置。
@@ -126,6 +132,10 @@ node scripts/generate-rss.js
 
 ```
 apple-update-checker/
+├── src/
+│   └── types.ts             # TypeScript 迁移的共享数据模型（初始阶段）
+├── tsconfig.json            # TypeScript 编译配置
+├── package-lock.json        # TypeScript 开发依赖锁定文件
 ├── scripts/
 │   ├── utils.js              # 共享工具函数（重试、截断、格式化等）
 │   ├── check-updates.js      # 系统更新检查（主源 gdmf/pmv + 辅助 mesu + Beta Dev Docs）

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Check Apple system updates via GitHub Actions",
   "scripts": {
+    "build": "tsc -p tsconfig.json",
     "check": "node scripts/check-updates.js",
     "security": "node scripts/security-scanner.js",
     "rss": "node scripts/generate-rss.js",
@@ -16,5 +17,9 @@
     "update",
     "github-actions"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
 }
