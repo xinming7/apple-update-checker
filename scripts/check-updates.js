@@ -1273,7 +1273,33 @@ function generateMarkdown(data) {
   return md;
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+module.exports = {
+  ALL_PLATFORMS,
+  PLATFORM_FILTER,
+  PLATFORM_KEYS,
+  normalizeVersion,
+  extractDateFromUrl,
+  versionToParts,
+  compareUpdatesDesc,
+  classifyUpdate,
+  generateFirmwareUrls,
+  classifyDevice,
+  platformKeyOf,
+  parsePmvData,
+  plistUnescape,
+  parsePlist,
+  parseMesuXML,
+  enrichWithMesu,
+  computeIntervalStats,
+  updateHistory,
+  detectChanges,
+  HISTORY_LIMIT,
+  platformIcon,
+};
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
