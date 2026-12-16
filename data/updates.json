@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-15T17:23:53.858Z",
+  "lastChecked": "2026-12-16T08:13:11.617Z",
   "platforms": {
     "ios": {
       "name": "iOS",
@@ -255,10 +255,37 @@
       ]
     }
   },
+  "betaUpdates": [
+    {
+      "platform": "iOS",
+      "version": "27.4",
+      "betaNumber": 0
+    },
+    {
+      "platform": "macOS",
+      "version": "27.4",
+      "betaNumber": 0
+    },
+    {
+      "platform": "watchOS",
+      "version": "27.4",
+      "betaNumber": 0
+    },
+    {
+      "platform": "tvOS",
+      "version": "27.4",
+      "betaNumber": 0
+    },
+    {
+      "platform": "visionOS",
+      "version": "27.4",
+      "betaNumber": 0
+    }
+  ],
   "_intervalStats": {
     "ios": {
       "avgDays": 7,
-      "daysSinceLast": 5,
+      "daysSinceLast": 6,
       "history": [
         8,
         14,
@@ -272,7 +299,7 @@
     },
     "macos": {
       "avgDays": 19,
-      "daysSinceLast": 1,
+      "daysSinceLast": 2,
       "history": [
         35,
         4,
@@ -282,7 +309,7 @@
     },
     "watchos": {
       "avgDays": 26,
-      "daysSinceLast": 1,
+      "daysSinceLast": 2,
       "history": [
         35,
         14,
@@ -291,7 +318,7 @@
     },
     "tvos": {
       "avgDays": 18,
-      "daysSinceLast": 1,
+      "daysSinceLast": 2,
       "history": [
         31,
         11,
@@ -301,7 +328,7 @@
     },
     "visionos": {
       "avgDays": 23,
-      "daysSinceLast": 1,
+      "daysSinceLast": 2,
       "history": [
         35,
         14,
