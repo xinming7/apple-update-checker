@@ -6,12 +6,18 @@ Closes #
 
 -
 
+## README impact
+
+- Updated in this PR:
+- No README change needed because:
+
 ## Verification
 
-- [ ] Unit tests
-- [ ] Integration tests
+- [ ] `npm run lint`
+- [ ] `npm test`
+- [ ] `npm run verify:remote` (when workflow state is relevant)
+- [ ] `npm run prove:context` (when machine-enforced context rules change)
 - [ ] Manual verification
-- [ ] Build passes
 
 ## Risk and rollback
 

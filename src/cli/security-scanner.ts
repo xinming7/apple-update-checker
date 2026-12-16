@@ -14,29 +14,46 @@ import {
   sendDegradedAlert,
 } from '../services/security-scan';
 import { generateSecurityMarkdown } from '../renderers/security-status';
+import { OUTPUT_MARKERS } from '../contracts/output-markers';
 
 function projectRoot(): string {
   return path.resolve(__dirname, '..', '..');
 }
 
-export async function main(): Promise<void> {
-  console.log('=== Apple Security Updates Scanner ===');
-  console.log('Time:', new Date().toISOString());
-  console.log('');
+export interface SecurityScannerOptions {
+  rootDir?: string;
+  fetchEntries?: () => Promise<SecurityEntry[]>;
+  fetchDetail?: (url: string) => Promise<ParsedSecurityDetail | null>;
+  sendAlert?: (reason: string) => Promise<void>;
+  now?: () => string;
+}
 
-  const root = projectRoot();
+export interface SecurityScannerResult {
+  degraded: boolean;
+  reason?: string;
+  output?: SecurityData;
+}
+
+export async function runSecurityScanner(options: SecurityScannerOptions = {}): Promise<SecurityScannerResult> {
+  const root = options.rootDir ?? projectRoot();
+  const fetchEntries = options.fetchEntries ?? fetchSecurityUpdates;
+  const fetchDetail = options.fetchDetail ?? fetchSecurityDetail;
+  const sendAlert = options.sendAlert ?? sendDegradedAlert;
+  const now = options.now ?? (() => new Date().toISOString());
+
   const dataDir = path.join(root, 'data');
   if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
-  const entries = await fetchSecurityUpdates();
+  const entries = await fetchEntries();
 
   if (entries.length === 0) {
+    const reason = '列表页零条目：表格解析与备用链接解析都没命中';
     console.warn('No security entries found — table and link parsing both failed (Apple page changed?).');
     console.warn('Keeping previous security.json / SECURITY_STATUS.md untouched.');
-    await sendDegradedAlert('列表页零条目：表格解析与备用链接解析都没命中');
+    await sendAlert(reason);
     console.log('');
-    console.log('=== SECURITY SCAN DEGRADED ===');
-    return;
+    console.log(`=== ${OUTPUT_MARKERS.securityDegraded} ===`);
+    return { degraded: true, reason };
   }
 
   const matches = matchWithLocalData(entries, dataDir);
@@ -44,7 +61,7 @@ export async function main(): Promise<void> {
     ...entries.slice(0, 3).map(e => e.url),
     ...matches.map(m => m.securityUrl),
   ])];
-  const detailResults = await Promise.allSettled(detailUrls.map(url => fetchSecurityDetail(url)));
+  const detailResults = await Promise.allSettled(detailUrls.map(url => fetchDetail(url)));
 
   const detailByUrl = new Map<string, ParsedSecurityDetail>();
   for (let i = 0; i < detailUrls.length; i++) {
@@ -69,7 +86,7 @@ export async function main(): Promise<void> {
 
   const finalMatches = matchWithLocalData(entries, dataDir);
   const output: SecurityData = {
-    lastScanned: new Date().toISOString(),
+    lastScanned: now(),
     totalEntries: entries.length,
     recentDetails: details,
     localMatches: finalMatches,
@@ -82,10 +99,10 @@ export async function main(): Promise<void> {
     console.warn('');
     console.warn(`DEGRADED: ${degraded}`);
     console.warn('Keeping previous security.json / SECURITY_STATUS.md untouched.');
-    await sendDegradedAlert(degraded);
+    await sendAlert(degraded);
     console.log('');
-    console.log('=== SECURITY SCAN DEGRADED ===');
-    return;
+    console.log(`=== ${OUTPUT_MARKERS.securityDegraded} ===`);
+    return { degraded: true, reason: degraded };
   }
 
   fs.writeFileSync(outputFile, JSON.stringify(output, null, 2));
@@ -103,6 +120,15 @@ export async function main(): Promise<void> {
     console.log(`Matched with local updates: ${finalMatches.length}`);
     for (const m of finalMatches) console.log(`  ${m.platform} ${m.version}: ${m.cveCount} CVEs → ${m.securityUrl}`);
   }
+
+  return { degraded: false, output };
+}
+
+export async function main(): Promise<void> {
+  console.log('=== Apple Security Updates Scanner ===');
+  console.log('Time:', new Date().toISOString());
+  console.log('');
+  await runSecurityScanner();
 }
 
 if (require.main === module) {

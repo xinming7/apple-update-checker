@@ -95,6 +95,16 @@ test('truncateHtmlMessage: 正文长度接近上限时保留大部分内容', ()
   assert.ok(out.length > 4000, `保留过少: ${out.length}`);
 });
 
+test('truncateHtmlMessage: legacy truncation contract drops all tags', () => {
+  const out = truncateHtmlMessage('<b>hello</b>'.repeat(10), 80);
+  assert.ok(out.includes('hello'));
+  assert.ok(out.endsWith('\n\n... (内容过长已截断)'));
+  assert.ok(
+    !/<[a-z][^>]*>/i.test(out),
+    'legacy truncation contract: tags are dropped after truncation',
+  );
+});
+
 test('truncateHtmlMessage: 自闭合标签不参与配平', () => {
   const out = truncateHtmlMessage(`${'x'.repeat(4100)}<br/><b>z</b>`);
   assertBalanced(out);

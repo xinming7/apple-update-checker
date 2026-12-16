@@ -11,3 +11,9 @@ export interface FetchLikeResponse {
   json<T = unknown>(): Promise<T>;
   text(): Promise<string>;
 }
+
+export type FetchWithRetry = (
+  url: string,
+  options?: RequestInitLike,
+  retries?: number,
+) => Promise<FetchLikeResponse>;
