@@ -13,6 +13,8 @@ import { formatTelegramMessage, sendTelegramMessage } from '../services/notifier
 import { reportToUpdateHub } from '../services/update-hub';
 import { generateMarkdown } from '../renderers/update-status';
 import { updateTypeLabelTg } from '../utils';
+import { OUTPUT_MARKERS } from '../contracts/output-markers';
+import { preserveUnselectedPlatforms } from '../services/platform-state';
 
 function projectRoot(): string {
   return path.resolve(__dirname, '..', '..');
@@ -82,14 +84,7 @@ export async function main(): Promise<void> {
     };
   }
 
-  if (prevData?.platforms) {
-    for (const [key, val] of Object.entries(prevData.platforms)) {
-      if (!output.platforms[key]) {
-        const { _fetchError, ...rest } = val;
-        output.platforms[key] = rest;
-      }
-    }
-  }
+  preserveUnselectedPlatforms(output, prevData);
 
   if (xpResult) {
     output.xprotect = {
@@ -136,13 +131,13 @@ export async function main(): Promise<void> {
 
   if (newUpdates.length > 0) {
     console.log('');
-    console.log('=== NEW UPDATES DETECTED ===');
+    console.log(`=== ${OUTPUT_MARKERS.newUpdates} ===`);
     for (const u of newUpdates) console.log(`NEW: ${u.platform} ${u.version} (${u.build})`);
     await sendTelegramMessage(formatTelegramMessage(newUpdates, intervalStats, betaUpdates));
     await reportToUpdateHub(newUpdates);
   } else if (betaChanges.length > 0) {
     console.log('');
-    console.log('=== NEW BETA DETECTED ===');
+    console.log(`=== ${OUTPUT_MARKERS.newBeta} ===`);
     for (const b of betaChanges) console.log(`BETA: ${b.platform} ${b.version} Beta ${b.betaNumber || ''}`);
     await sendTelegramMessage(formatTelegramMessage([], intervalStats, betaChanges));
   }

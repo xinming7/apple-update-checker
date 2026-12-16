@@ -2,6 +2,7 @@ import type { PlatformKey, UpdateRecord, UpdateType } from '../types';
 import { ALL_PLATFORMS, ALL_PLATFORM_KEYS, platformKeysFor } from '../domain/platforms';
 import { compareUpdatesDesc, versionToParts } from '../domain/version';
 import { fetchWithRetry } from '../utils';
+import type { FetchWithRetry } from '../utils/types';
 
 export const PMV_URL = 'https://gdmf.apple.com/v2/pmv';
 
@@ -152,9 +153,10 @@ export function parsePmvData(
 
 export async function fetchPmvUpdates(
   platformKeys: readonly PlatformKey[] = platformKeysFor(null),
+  fetchRetry: FetchWithRetry = fetchWithRetry,
 ): Promise<{ raw: PmvData; updates: Partial<Record<PlatformKey, UpdateRecord[]>> }> {
   console.log('Fetching gdmf/pmv catalog...');
-  const response = await fetchWithRetry(PMV_URL, {
+  const response = await fetchRetry(PMV_URL, {
     curlFallback: true,
     headers: {
       'User-Agent': 'SoftwareUpdate (unknown version) CFNetwork/1408.0.4 Darwin/22.5.0',

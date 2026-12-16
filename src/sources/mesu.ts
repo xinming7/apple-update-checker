@@ -2,6 +2,7 @@ import type { PlatformKey, UpdateRecord } from '../types';
 import { ALL_PLATFORMS } from '../domain/platforms';
 import { extractDateFromUrl, normalizeVersion } from '../domain/version';
 import { fetchWithRetry } from '../utils';
+import type { FetchWithRetry } from '../utils/types';
 import { generateFirmwareUrls } from './pmv';
 
 export const MESU_FEEDS: Partial<Record<PlatformKey, string>> = {
@@ -181,11 +182,14 @@ export function parseMesuXML(xml: unknown, platformKey: PlatformKey): MesuUpdate
   return updates;
 }
 
-export async function fetchMesuUpdates(platformKey: PlatformKey): Promise<MesuUpdate[] | null> {
+export async function fetchMesuUpdates(
+  platformKey: PlatformKey,
+  fetchRetry: FetchWithRetry = fetchWithRetry,
+): Promise<MesuUpdate[] | null> {
   const url = MESU_FEEDS[platformKey];
   if (!url) return null;
   try {
-    const response = await fetchWithRetry(url, {
+    const response = await fetchRetry(url, {
       curlFallback: true,
       headers: {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',

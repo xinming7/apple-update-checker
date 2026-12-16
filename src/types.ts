@@ -1,6 +1,4 @@
-// Shared data models for the TypeScript migration.
-// The initial migration is intentionally behavior-preserving: these types describe
-// the existing JSON/CLI contracts rather than introducing new runtime behavior.
+// Shared data models for the JSON/CLI and output-file contracts.
 
 export type PlatformKey =
   | 'ios'

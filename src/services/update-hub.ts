@@ -1,8 +1,13 @@
 import type { UpdateRecord } from '../types';
 import { fetchWithRetry, fmtDate } from '../utils';
+import type { FetchWithRetry } from '../utils/types';
 
 export const UPDATE_HUB_PROJECT = 'ios-update-check';
-const BATCH_SIZE = 3;
+export const UPDATE_HUB_BATCH_SIZE = 3;
+export const UPDATE_HUB_API = {
+  registerProject: '/api/projects',
+  updates: `/api/projects/${UPDATE_HUB_PROJECT}/updates`,
+} as const;
 
 interface HubResult {
   name?: string;
@@ -10,15 +15,30 @@ interface HubResult {
   error?: string;
 }
 
-/** 同步新版本到 Update Hub；保留 404 自动注册再重试一次的语义。 */
-export async function reportToUpdateHub(updates: UpdateRecord[]): Promise<void> {
-  const hubUrl = (process.env.UPDATE_HUB_URL || '').replace(/\/+$/, '');
-  const hubToken = process.env.UPDATE_HUB_TOKEN;
+export interface UpdateHubOptions {
+  hubUrl?: string;
+  hubToken?: string;
+  fetchRetry?: FetchWithRetry;
+  env?: NodeJS.ProcessEnv;
+}
+
+/**
+ * Sync new versions to Update Hub. A missing project (the first POST returns
+ * 404) is registered once and the update POST is retried once.
+ */
+export async function reportToUpdateHub(
+  updates: UpdateRecord[],
+  options: UpdateHubOptions = {},
+): Promise<void> {
+  const env = options.env ?? process.env;
+  const hubUrl = (options.hubUrl ?? env.UPDATE_HUB_URL ?? '').replace(/\/+$/, '');
+  const hubToken = options.hubToken ?? env.UPDATE_HUB_TOKEN;
   if (!hubUrl || !hubToken) {
     console.log('Update Hub not configured, skipping.');
     return;
   }
 
+  const fetchRetry = options.fetchRetry ?? fetchWithRetry;
   const headers = {
     'Authorization': `Bearer ${hubToken}`,
     'Content-Type': 'application/json',
@@ -27,7 +47,7 @@ export async function reportToUpdateHub(updates: UpdateRecord[]): Promise<void> 
   const is404 = (err: unknown): boolean => /HTTP 404\b/.test(err instanceof Error ? err.message : String(err));
 
   const registerProject = async (): Promise<HubResult> => {
-    const res = await fetchWithRetry(`${hubUrl}/api/projects`, {
+    const res = await fetchRetry(`${hubUrl}${UPDATE_HUB_API.registerProject}`, {
       method: 'POST',
       headers,
       body: JSON.stringify({ name: UPDATE_HUB_PROJECT, label: 'Apple 系统更新', type: 'version', icon: '🍎' }),
@@ -38,8 +58,8 @@ export async function reportToUpdateHub(updates: UpdateRecord[]): Promise<void> 
   };
 
   const results: PromiseSettledResult<HubResult>[] = [];
-  for (let i = 0; i < updates.length; i += BATCH_SIZE) {
-    const batch = updates.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < updates.length; i += UPDATE_HUB_BATCH_SIZE) {
+    const batch = updates.slice(i, i + UPDATE_HUB_BATCH_SIZE);
     const batchResults = await Promise.allSettled(batch.map(async (u) => {
       const payload = {
         version: u.version,
@@ -48,7 +68,7 @@ export async function reportToUpdateHub(updates: UpdateRecord[]): Promise<void> 
         status: 'changed',
         extra: { platform: u.platform, build: u.build, downloadSize: u.downloadSize, updateType: u._updateType },
       };
-      const post = () => fetchWithRetry(`${hubUrl}/api/projects/${UPDATE_HUB_PROJECT}/updates`, {
+      const post = () => fetchRetry(`${hubUrl}${UPDATE_HUB_API.updates}`, {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),

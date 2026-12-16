@@ -8,7 +8,11 @@
     "security": "npm run build && node dist/cli/security-scanner.js",
     "rss": "npm run build && node dist/cli/generate-rss.js",
     "digest": "npm run build && node dist/cli/daily-digest.js",
-    "test": "npm run build && node --test test/logic.test.js test/utils.test.js test/check-services.test.js test/security.test.js test/rss.test.js test/digest.test.js"
+    "test": "npm run build && node --test test/logic.test.js test/utils.test.js test/check-services.test.js test/security.test.js test/rss.test.js test/digest.test.js test/invariants.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "npm run typecheck && node scripts/repo-lint.js",
+    "verify:remote": "node scripts/verify-remote-state.js",
+    "prove:context": "node scripts/prove-context-contracts.js"
   },
   "keywords": [
     "apple",
@@ -21,5 +25,8 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -86,9 +86,8 @@ export function truncateHtmlMessage(msg: string, maxLen: number = 4096): string 
     const selfClosing = /\/>$/.test(t.text) || /^(br|hr|img|input)$/.test(lower);
     if (selfClosing && !slash) return;
     if (slash) {
-      // 与旧实现逐字等价：stack 中存的是 {idx,name} 对象，而 lastIndexOf 用字符串
-      // lower 在对象数组里查找永远返回 -1，因此触发截断时所有标签都会被丢弃，只保留文本。
-      // 这是既有行为，重写期不修正；若将来要修，需另开 Issue 并做 golden diff。
+      // Legacy contract (guarded by test/logic.test.js): truncation drops all tags.
+      // Change only with an explicit Issue and golden diff.
       const at = stack.lastIndexOf(lower as unknown as OpenTag);
       if (at === -1) drop.add(idx);        // 多余闭标签
       else stack.splice(at, 1);

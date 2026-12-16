@@ -100,6 +100,12 @@ gdmf/pmv 不含 XProtect 数据，需接入 Pallas（`gdmf/v2/assets` + `XProtec
 # 首次本地运行 / CI 安装开发依赖
 npm ci
 
+# 类型检查 + 仓库契约 lint
+npm run lint
+
+# 行为测试与不变量测试（内部会先编译）
+npm test
+
 # 编译 TypeScript 源码到 dist/
 npm run build
 
@@ -127,6 +133,13 @@ npm run digest
 
 > GitHub Actions 环境中 `REPO_URL` 自动从 `github.repository` 注入，本地运行需手动设置。
 
+## 开发检查
+
+- `npm run lint`：TypeScript 类型检查 + 仓库契约 lint
+- `npm test`：行为测试与不变量测试
+- `npm run verify:remote`：通过 `gh` 核验 GitHub 上 workflow 的真实启停状态
+- `npm run prove:context`：在临时副本注入 19 个违规变异，确认机器约束会拒绝
+
 ## 手动触发
 
 在 GitHub 仓库 → Actions → "Check Apple Updates" → "Run workflow"
@@ -147,10 +160,13 @@ apple-update-checker/
 │   │   ├── beta.ts
 │   │   ├── xprotect.ts
 │   │   └── apple-security.ts
+│   ├── contracts/
+│   │   └── output-markers.ts
 │   ├── services/
 │   │   ├── change-detector.ts
 │   │   ├── history.ts
 │   │   ├── notifier.ts
+│   │   ├── platform-state.ts
 │   │   ├── update-hub.ts
 │   │   ├── security-scan.ts
 │   │   └── daily-digest.ts
@@ -160,11 +176,17 @@ apple-update-checker/
 │   │   └── atom.ts
 │   ├── utils/
 │   └── types.ts
+├── scripts/
+│   ├── repo-lint.js
+│   ├── verify-remote-state.js
+│   └── prove-context-contracts.js
+├── test/                    # Node 内置 test runner 行为与不变量测试
 ├── tsconfig.json            # TypeScript 编译配置
 ├── package-lock.json        # TypeScript 开发依赖锁定文件
 ├── .github/
 │   └── workflows/
 │       ├── check-update.yml  # 主定时任务（更新检查 + 安全扫描 + RSS）
+│       ├── pr-ci.yml         # PR / main 的 lint 与测试
 │       └── daily-digest.yml  # 每日汇总 Telegram 推送
 ├── data/
 │   ├── updates.json          # 更新数据（自动生成）
