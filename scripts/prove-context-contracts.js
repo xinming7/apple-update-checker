@@ -87,6 +87,17 @@ const cases = [
     },
   },
   {
+    id: 'test-file-not-wired',
+    mode: 'lint',
+    expect: /test\/invariants\.test\.js is not wired into npm test/,
+    mutate(dir) {
+      const file = path.join(dir, 'package.json');
+      const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
+      pkg.scripts.test = pkg.scripts.test.replace(' test/invariants.test.js', '');
+      fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + '\n');
+    },
+  },
+  {
     id: 'cloudflare-worker-config',
     mode: 'lint',
     expect: /Cloudflare worker config must not be added/,

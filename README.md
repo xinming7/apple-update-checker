@@ -138,7 +138,7 @@ npm run digest
 - `npm run lint`：TypeScript 类型检查 + 仓库契约 lint
 - `npm test`：行为测试与不变量测试
 - `npm run verify:remote`：通过 `gh` 核验 GitHub 上 workflow 的真实启停状态
-- `npm run prove:context`：在临时副本注入 18 个违规变异，确认机器约束会拒绝
+- `npm run prove:context`：在临时副本注入 19 个违规变异，确认机器约束会拒绝
 
 ## 手动触发
 

@@ -86,6 +86,23 @@ check('package-scripts', () => {
   }
 });
 
+check('package-script-coverage', () => {
+  const testFiles = fs.readdirSync(path.join(ROOT, 'test'))
+    .filter(name => name.endsWith('.test.js'))
+    .sort();
+  assert(testFiles.length > 0, 'test/ must contain at least one *.test.js file');
+  const testScript = pkg.scripts.test;
+  assert(testScript.includes('node --test'), 'npm test must use node --test');
+  for (const testFile of testFiles) {
+    assert(
+      testScript.includes(`test/${testFile}`),
+      `test/${testFile} is not wired into npm test`,
+    );
+  }
+  assert(pkg.scripts.lint.includes('npm run typecheck'), 'npm run lint must run npm run typecheck');
+  assert(pkg.scripts.lint.includes('scripts/repo-lint.js'), 'npm run lint must run scripts/repo-lint.js');
+});
+
 check('no-cloudflare-worker', () => {
   const wranglerFiles = fs.readdirSync(ROOT).filter(name => /^wrangler\.(?:toml|jsonc?|json5?)$/i.test(name));
   assert(wranglerFiles.length === 0, `Cloudflare worker config must not be added: ${wranglerFiles.join(', ')}`);

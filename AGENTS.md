@@ -41,6 +41,9 @@ This managed section applies to all non-trivial code changes. Pure typos, format
 - Change summary
 - Verification performed
 - Risk and rollback
+- Codex review status (requested / completed / user-waived / unavailable)
+- Check status (CI check names and results, or local commands and results)
+- Whether all review threads are resolved
 
 ### Code Review Rules
 
@@ -50,5 +53,14 @@ This managed section applies to all non-trivial code changes. Pure typos, format
 - Leave formatting and mechanical checks to CI.
 - Do not treat personal preference as a blocking issue.
 - Call out breaking changes explicitly.
-- Before merge: CI passes, all review threads are resolved, and the PR description matches the final diff.
+
+### Merge gate
+
+- When GitHub-native Codex Review is available, actually request it and wait for completion; a local self-review, Copilot review, or PR comment does not substitute for it.
+- After changing code in response to review, request a fresh review by default; skip it only when the user explicitly waives it for this change and record the waiver in the PR.
+- If PR checks are configured, they must pass on the current head.
+- If no PR checks are configured, run and record documented local verification, including the repository's existing test command when one exists.
+- State clearly that GitHub CI was not run; never describe local verification as GitHub CI passing.
+- All review threads must be resolved and the PR description must match the final diff.
+- The merge confirmation must explicitly record whether the head branch will be deleted or kept.
 <!-- github-delivery-workflow:end -->

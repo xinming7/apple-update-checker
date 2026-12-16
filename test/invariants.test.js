@@ -26,7 +26,10 @@ const {
   platformKeysFor,
   ALL_PLATFORMS,
 } = require('../dist/domain/platforms');
-const { assertRemoteWorkflowStates } = require('../scripts/verify-remote-state');
+const {
+  assertRemoteWorkflowStates,
+  parseGitHubRepoFromUrl,
+} = require('../scripts/verify-remote-state');
 
 function response(body = {}) {
   return {
@@ -35,15 +38,6 @@ function response(body = {}) {
     json: async () => body,
     text: async () => JSON.stringify(body),
   };
-}
-
-function withTempDir(fn) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'auc-invariant-'));
-  try {
-    return fn(dir);
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
 }
 
 async function withTempDirAsync(fn) {
@@ -352,6 +346,17 @@ test('contract: beta notifications only fire for changed beta versions', async (
     }, dir));
     assert.strictEqual(next.result.betaChanges.length, 1, 'changed beta must notify');
   });
+});
+
+test('contract: GitHub repository URL parsing supports HTTPS and SSH remotes', () => {
+  assert.strictEqual(
+    parseGitHubRepoFromUrl('https://github.com/xinming7/apple-update-checker.git'),
+    'xinming7/apple-update-checker',
+  );
+  assert.strictEqual(
+    parseGitHubRepoFromUrl('git@github.com:xinming7/apple-update-checker.git'),
+    'xinming7/apple-update-checker',
+  );
 });
 
 test('contract: remote workflow state guard catches active digest or inactive checker', () => {
