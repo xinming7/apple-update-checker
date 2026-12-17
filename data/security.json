@@ -1,5 +1,5 @@
 {
-  "lastScanned": "2026-12-16T20:31:21.138Z",
+  "lastScanned": "2026-12-17T03:46:17.603Z",
   "totalEntries": 292,
   "recentDetails": [
     {
@@ -66,7 +66,7 @@
       "detailDate": "December 14, 2026"
     },
     {
-      "title": "iOS 26.7.4 and iPadOS 26.7.4",
+      "title": "iPadOS 26.7.4",
       "platform": "iOS",
       "version": "26.7.4",
       "date": "14 Dec 2026",
@@ -125,7 +125,7 @@
         "CVE-2026-112490"
       ],
       "descriptions": [],
-      "summary": "Available for: iPhone 11 and later, iPad Pro 12.9-inch 3rd generation and later, iPad Pro 11-inch 1st generation and later, iPad Air 3rd generation and later, iPad 8th generation and later, and iPad mini 5th generation and later",
+      "summary": "Available for: iPad Pro 12.9-inch 3rd generation, iPad Pro 11-inch 1st generation, iPad Air 3rd generation, iPad 8th generation, and iPad mini 5th generation",
       "detailDate": "December 14, 2026"
     },
     {
@@ -244,7 +244,7 @@
       "cveCount": 137
     },
     {
-      "title": "iOS 26.7.4 and iPadOS 26.7.4",
+      "title": "iPadOS 26.7.4",
       "platform": "iOS",
       "version": "26.7.4",
       "date": "14 Dec 2026",

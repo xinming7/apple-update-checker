@@ -1,6 +1,6 @@
 # Apple 安全更新追踪
 
-> 最后扫描: 2026/12/17 04:31:21
+> 最后扫描: 2026/12/17 11:46:17
 
 > 数据来源: [Apple Security Updates](https://support.apple.com/en-us/100100)
 
@@ -39,7 +39,7 @@
 - CVE-2026-113923
 - ... 还有 40 个
 
-### iOS 26.7.4 and iPadOS 26.7.4
+### iPadOS 26.7.4
 
 - **平台**: iOS
 - **版本**: 26.7.4
@@ -47,7 +47,7 @@
 - **CVE 数量**: 97
 - **详情**: [https://support.apple.com/en-us/150142](https://support.apple.com/en-us/150142)
 
-**摘要**: Available for: iPhone 11 and later, iPad Pro 12.9-inch 3rd generation and later, iPad Pro 11-inch 1st generation and later, iPad Air 3rd generation and later, iPad 8th generation and later, and iPad mini 5th generation and later
+**摘要**: Available for: iPad Pro 12.9-inch 3rd generation, iPad Pro 11-inch 1st generation, iPad Air 3rd generation, iPad 8th generation, and iPad mini 5th generation
 
 **CVE 列表**:
 - CVE-2026-145419
