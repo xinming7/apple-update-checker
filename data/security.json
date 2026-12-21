@@ -1,247 +1,222 @@
 {
-  "lastScanned": "2026-12-21T13:43:34.488Z",
-  "totalEntries": 292,
+  "lastScanned": "2026-12-21T23:53:22.990Z",
+  "totalEntries": 307,
   "recentDetails": [
     {
-      "title": "iOS 27.3 and iPadOS 27.3",
+      "title": "iOS 27.3.1 and iPadOS 27.3.1",
       "platform": "iOS",
-      "version": "27.3",
-      "date": "14 Dec 2026",
-      "url": "https://support.apple.com/en-us/150141",
-      "cveCount": 137,
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150281",
+      "cveCount": 3,
       "cves": [
-        "CVE-2026-113919",
-        "CVE-2026-145419",
-        "CVE-2026-132547",
-        "CVE-2026-145399",
-        "CVE-2026-113928",
-        "CVE-2026-132385",
-        "CVE-2026-132404",
-        "CVE-2026-145386",
-        "CVE-2026-132465",
-        "CVE-2026-113923",
-        "CVE-2026-145441",
-        "CVE-2026-132427",
-        "CVE-2026-132426",
-        "CVE-2026-132424",
-        "CVE-2026-132369",
-        "CVE-2026-132350",
-        "CVE-2026-132349",
-        "CVE-2026-145427",
-        "CVE-2026-132485",
-        "CVE-2026-132490",
-        "CVE-2026-145426",
-        "CVE-2026-145401",
-        "CVE-2026-113925",
-        "CVE-2026-132549",
-        "CVE-2026-132524",
-        "CVE-2026-132459",
-        "CVE-2026-132470",
-        "CVE-2026-112411",
-        "CVE-2026-132483",
-        "CVE-2026-132489",
-        "CVE-2026-132417",
-        "CVE-2026-132467",
-        "CVE-2026-145436",
-        "CVE-2026-113920",
-        "CVE-2026-132438",
-        "CVE-2026-132423",
-        "CVE-2026-114001",
-        "CVE-2026-145398",
-        "CVE-2026-132539",
-        "CVE-2026-132418",
-        "CVE-2026-145400",
-        "CVE-2026-132531",
-        "CVE-2026-145439",
-        "CVE-2026-132511",
-        "CVE-2026-132403",
-        "CVE-2026-132401",
-        "CVE-2026-132400",
-        "CVE-2026-132466",
-        "CVE-2026-132510",
-        "CVE-2026-132523"
+        "CVE-2026-114015",
+        "CVE-2026-145459",
+        "CVE-2026-145443"
       ],
       "descriptions": [],
       "summary": "Available for: iPhone 11 and later, iPad Pro 12.9-inch 4th generation and later, iPad Pro 11-inch 2nd generation and later, iPad Air 4th generation and later, iPad 9th generation and later, and iPad mini 6th generation and later",
-      "detailDate": "December 14, 2026"
+      "detailDate": "December 21, 2026"
     },
     {
-      "title": "iPadOS 26.7.4",
+      "title": "iPadOS 26.7.5",
       "platform": "iOS",
-      "version": "26.7.4",
-      "date": "14 Dec 2026",
-      "url": "https://support.apple.com/en-us/150142",
-      "cveCount": 97,
+      "version": "26.7.5",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150282",
+      "cveCount": 1,
       "cves": [
-        "CVE-2026-145419",
-        "CVE-2026-113928",
-        "CVE-2026-132404",
-        "CVE-2026-65387",
-        "CVE-2026-132424",
-        "CVE-2026-132427",
-        "CVE-2026-132426",
-        "CVE-2026-132350",
-        "CVE-2026-132349",
-        "CVE-2026-132485",
-        "CVE-2026-132490",
-        "CVE-2026-145426",
-        "CVE-2026-113925",
-        "CVE-2026-132459",
-        "CVE-2026-132470",
-        "CVE-2026-132489",
-        "CVE-2026-86919",
-        "CVE-2026-132467",
-        "CVE-2026-113920",
-        "CVE-2026-132438",
-        "CVE-2026-132423",
-        "CVE-2026-114001",
-        "CVE-2026-132531",
-        "CVE-2026-132405",
-        "CVE-2026-145400",
-        "CVE-2026-132418",
-        "CVE-2026-132511",
-        "CVE-2026-132401",
-        "CVE-2026-132403",
-        "CVE-2026-132400",
-        "CVE-2026-132466",
-        "CVE-2026-132445",
-        "CVE-2026-112573",
-        "CVE-2026-112419",
-        "CVE-2026-112463",
-        "CVE-2026-112452",
-        "CVE-2026-112450",
-        "CVE-2026-112435",
-        "CVE-2026-132546",
-        "CVE-2026-132442",
-        "CVE-2026-113882",
-        "CVE-2026-113927",
-        "CVE-2026-112564",
-        "CVE-2026-132537",
-        "CVE-2026-132534",
-        "CVE-2026-112694",
-        "CVE-2026-113926",
-        "CVE-2026-112549",
-        "CVE-2026-132460",
-        "CVE-2026-112490"
+        "CVE-2026-114015"
       ],
       "descriptions": [],
       "summary": "Available for: iPad Pro 12.9-inch 3rd generation, iPad Pro 11-inch 1st generation, iPad Air 3rd generation, iPad 8th generation, and iPad mini 5th generation",
-      "detailDate": "December 14, 2026"
+      "detailDate": "December 21, 2026"
     },
     {
-      "title": "macOS Golden Gate 27.3",
-      "platform": "macOS",
-      "version": "27.3",
-      "date": "14 Dec 2026",
-      "url": "https://support.apple.com/en-us/150143",
-      "cveCount": 268,
+      "title": "iOS 18.7.13 and iPadOS 18.7.13",
+      "platform": "iOS",
+      "version": "18.7.13",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150283",
+      "cveCount": 1,
       "cves": [
-        "CVE-2026-132306",
-        "CVE-2026-132410",
-        "CVE-2026-113928",
-        "CVE-2026-132454",
-        "CVE-2026-145376",
-        "CVE-2026-132554",
-        "CVE-2026-132404",
-        "CVE-2026-145386",
-        "CVE-2026-132465",
-        "CVE-2026-113923",
-        "CVE-2026-113918",
-        "CVE-2026-145385",
-        "CVE-2026-145441",
-        "CVE-2026-132307",
-        "CVE-2026-132427",
-        "CVE-2026-132426",
-        "CVE-2026-132424",
-        "CVE-2026-132369",
-        "CVE-2026-132364",
-        "CVE-2026-132350",
-        "CVE-2026-132349",
-        "CVE-2026-132337",
-        "CVE-2026-145427",
-        "CVE-2026-132533",
-        "CVE-2026-132343",
-        "CVE-2026-132485",
-        "CVE-2026-132490",
-        "CVE-2026-145426",
-        "CVE-2026-145401",
-        "CVE-2026-112591",
-        "CVE-2026-112592",
-        "CVE-2026-132464",
-        "CVE-2026-113925",
-        "CVE-2026-132448",
-        "CVE-2026-113884",
-        "CVE-2026-145415",
-        "CVE-2026-132549",
-        "CVE-2026-132524",
-        "CVE-2026-132325",
-        "CVE-2026-113930",
-        "CVE-2026-132304",
-        "CVE-2026-132459",
-        "CVE-2026-145412",
-        "CVE-2026-132470",
-        "CVE-2026-112411",
-        "CVE-2026-132414",
-        "CVE-2026-132483",
-        "CVE-2026-132467",
-        "CVE-2026-145436",
-        "CVE-2026-113920"
+        "CVE-2026-114015"
       ],
       "descriptions": [],
-      "summary": "Available for: macOS Golden Gate",
-      "detailDate": "December 14, 2026"
+      "summary": "Available for: iPhone XS, iPhone XS Max, iPhone XR, iPad 7th generation",
+      "detailDate": "December 21, 2026"
     }
   ],
   "localMatches": [
     {
       "platform": "iOS",
-      "version": "27.3",
-      "build": "24V669",
-      "securityUrl": "https://support.apple.com/en-us/150141",
-      "securityTitle": "iOS 27.3 and iPadOS 27.3",
-      "cveCount": 137
+      "version": "27.3.1",
+      "build": "24V690",
+      "securityUrl": "https://support.apple.com/en-us/150281",
+      "securityTitle": "iOS 27.3.1 and iPadOS 27.3.1",
+      "cveCount": 3
     },
     {
       "platform": "macOS",
-      "version": "27.3",
-      "build": "26C62",
-      "securityUrl": "https://support.apple.com/en-us/150143",
-      "securityTitle": "macOS Golden Gate 27.3",
-      "cveCount": 268
+      "version": "27.3.1",
+      "build": "26C91",
+      "securityUrl": "https://support.apple.com/en-us/150285",
+      "securityTitle": "macOS Golden Gate 27.3.1",
+      "cveCount": 2
     },
     {
       "platform": "watchOS",
-      "version": "27.3",
-      "build": "24S6310",
-      "securityUrl": "https://support.apple.com/en-us/150147",
-      "securityTitle": "watchOS 27.3",
-      "cveCount": 61
+      "version": "27.3.1",
+      "build": "24S6320",
+      "securityUrl": "https://support.apple.com/en-us/150290",
+      "securityTitle": "watchOS 27.3.1",
+      "cveCount": 1
     },
     {
       "platform": "tvOS",
-      "version": "27.3",
-      "build": "24K6312",
-      "securityUrl": "https://support.apple.com/en-us/150146",
-      "securityTitle": "tvOS 27.3",
-      "cveCount": 74
+      "version": "27.3.1",
+      "build": "24K6330",
+      "securityUrl": "https://support.apple.com/en-us/150289",
+      "securityTitle": "tvOS 27.3.1",
+      "cveCount": 1
     },
     {
       "platform": "visionOS",
-      "version": "27.3",
-      "build": "24N6311",
-      "securityUrl": "https://support.apple.com/en-us/150148",
-      "securityTitle": "visionOS 27.3",
-      "cveCount": 117
+      "version": "27.3.1",
+      "build": "24N6340",
+      "securityUrl": "https://support.apple.com/en-us/150292",
+      "securityTitle": "visionOS 27.3.1",
+      "cveCount": 2
     }
   ],
   "entries": [
+    {
+      "title": "iOS 27.3.1 and iPadOS 27.3.1",
+      "platform": "iOS",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150281",
+      "cveCount": 3
+    },
+    {
+      "title": "iPadOS 26.7.5",
+      "platform": "iOS",
+      "version": "26.7.5",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150282",
+      "cveCount": 1
+    },
+    {
+      "title": "iOS 18.7.13 and iPadOS 18.7.13",
+      "platform": "iOS",
+      "version": "18.7.13",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150283",
+      "cveCount": 1
+    },
+    {
+      "title": "iPadOS 17.7.12",
+      "platform": "iOS",
+      "version": "17.7.12",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150284",
+      "cveCount": 0
+    },
+    {
+      "title": "macOS Golden Gate 27.3.1",
+      "platform": "macOS",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150285",
+      "cveCount": 2
+    },
+    {
+      "title": "macOS Tahoe 26.7.5",
+      "platform": "macOS",
+      "version": "26.7.5",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150286",
+      "cveCount": 0
+    },
+    {
+      "title": "macOS Sequoia 15.8.5",
+      "platform": "macOS",
+      "version": "15.8.5",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150287",
+      "cveCount": 0
+    },
+    {
+      "title": "macOS Sonoma 14.8.10",
+      "platform": "macOS",
+      "version": "14.8.10",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150288",
+      "cveCount": 0
+    },
+    {
+      "title": "tvOS 27.3.1",
+      "platform": "tvOS",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150289",
+      "cveCount": 1
+    },
+    {
+      "title": "watchOS 27.3.1",
+      "platform": "watchOS",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150290",
+      "cveCount": 1
+    },
+    {
+      "title": "watchOS 26.6.2",
+      "platform": "watchOS",
+      "version": "26.6.2",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150291",
+      "cveCount": 0
+    },
+    {
+      "title": "visionOS 27.3.1",
+      "platform": "visionOS",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150292",
+      "cveCount": 2
+    },
+    {
+      "title": "Safari 27.3.1",
+      "platform": "Safari",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150293",
+      "cveCount": 0
+    },
+    {
+      "title": "HomeView Software Version 27.3.1",
+      "platform": "Unknown",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150294",
+      "cveCount": 0
+    },
+    {
+      "title": "HomePod Software Version 27.3.1",
+      "platform": "Unknown",
+      "version": "27.3.1",
+      "date": "21 Dec 2026",
+      "url": "https://support.apple.com/en-us/150298",
+      "cveCount": 0
+    },
     {
       "title": "iOS 27.3 and iPadOS 27.3",
       "platform": "iOS",
       "version": "27.3",
       "date": "14 Dec 2026",
       "url": "https://support.apple.com/en-us/150141",
-      "cveCount": 137
+      "cveCount": 0
     },
     {
       "title": "iPadOS 26.7.4",
@@ -249,7 +224,7 @@
       "version": "26.7.4",
       "date": "14 Dec 2026",
       "url": "https://support.apple.com/en-us/150142",
-      "cveCount": 97
+      "cveCount": 0
     },
     {
       "title": "macOS Golden Gate 27.3",
@@ -257,7 +232,7 @@
       "version": "27.3",
       "date": "14 Dec 2026",
       "url": "https://support.apple.com/en-us/150143",
-      "cveCount": 268
+      "cveCount": 0
     },
     {
       "title": "macOS Tahoe 26.7.4",
@@ -281,7 +256,7 @@
       "version": "27.3",
       "date": "14 Dec 2026",
       "url": "https://support.apple.com/en-us/150146",
-      "cveCount": 74
+      "cveCount": 0
     },
     {
       "title": "watchOS 27.3",
@@ -289,7 +264,7 @@
       "version": "27.3",
       "date": "14 Dec 2026",
       "url": "https://support.apple.com/en-us/150147",
-      "cveCount": 61
+      "cveCount": 0
     },
     {
       "title": "visionOS 27.3",
@@ -297,7 +272,7 @@
       "version": "27.3",
       "date": "14 Dec 2026",
       "url": "https://support.apple.com/en-us/150148",
-      "cveCount": 117
+      "cveCount": 0
     },
     {
       "title": "Safari 27.3",

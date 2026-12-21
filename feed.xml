@@ -5,66 +5,66 @@
   <link href="https://github.com/xinming7/apple-update-checker/blob/main/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://github.com/xinming7/apple-update-checker" rel="alternate" type="text/html"/>
   <id>https://github.com/xinming7/apple-update-checker</id>
-  <updated>2026-12-21T13:43:31.827Z</updated>
+  <updated>2026-12-21T23:53:17.189Z</updated>
   <author>
     <name>Apple Update Checker</name>
   </author>
   <entry>
-    <title>iOS 27.3 (24V669)</title>
+    <title>iOS 27.3.1 (24V690)</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
-    <id>tag:apple-update-checker,2026-12-10:iOS-27.3-24V669</id>
-    <published>2026-12-10T00:00:00.000Z</published>
-    <updated>2026-12-10T00:00:00.000Z</updated>
-    <summary>iOS 27.3 更新</summary>
-    <content type="html"><![CDATA[<p><strong>iOS</strong> 27.3 (24V669)</p><ul><li>发布日期: 2026/12/10</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
+    <id>tag:apple-update-checker,2026-12-21:iOS-27.3.1-24V690</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>iOS 27.3.1 更新</summary>
+    <content type="html"><![CDATA[<p><strong>iOS</strong> 27.3.1 (24V690)</p><ul><li>发布日期: 2026/12/21</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
     <category term="iOS" label="iOS"/>
   </entry>
   <entry>
-    <title>macOS 27.3 (26C62)</title>
+    <title>macOS 27.3.1 (26C91)</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
-    <id>tag:apple-update-checker,2026-12-14:macOS-27.3-26C62</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated>
-    <summary>macOS 27.3 更新</summary>
-    <content type="html"><![CDATA[<p><strong>macOS</strong> 27.3 (26C62)</p><ul><li>发布日期: 2026/12/14</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
+    <id>tag:apple-update-checker,2026-12-21:macOS-27.3.1-26C91</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>macOS 27.3.1 更新</summary>
+    <content type="html"><![CDATA[<p><strong>macOS</strong> 27.3.1 (26C91)</p><ul><li>发布日期: 2026/12/21</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
     <category term="macOS" label="macOS"/>
   </entry>
   <entry>
-    <title>watchOS 27.3 (24S6310)</title>
+    <title>watchOS 27.3.1 (24S6320)</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
-    <id>tag:apple-update-checker,2026-12-14:watchOS-27.3-24S6310</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated>
-    <summary>watchOS 27.3 更新</summary>
-    <content type="html"><![CDATA[<p><strong>watchOS</strong> 27.3 (24S6310)</p><ul><li>发布日期: 2026/12/14</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
+    <id>tag:apple-update-checker,2026-12-21:watchOS-27.3.1-24S6320</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>watchOS 27.3.1 更新</summary>
+    <content type="html"><![CDATA[<p><strong>watchOS</strong> 27.3.1 (24S6320)</p><ul><li>发布日期: 2026/12/21</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
     <category term="watchOS" label="watchOS"/>
   </entry>
   <entry>
-    <title>tvOS 27.3 (24K6312)</title>
+    <title>tvOS 27.3.1 (24K6330)</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
-    <id>tag:apple-update-checker,2026-12-14:tvOS-27.3-24K6312</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated>
-    <summary>tvOS 27.3 更新</summary>
-    <content type="html"><![CDATA[<p><strong>tvOS</strong> 27.3 (24K6312)</p><ul><li>发布日期: 2026/12/14</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
+    <id>tag:apple-update-checker,2026-12-21:tvOS-27.3.1-24K6330</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>tvOS 27.3.1 更新</summary>
+    <content type="html"><![CDATA[<p><strong>tvOS</strong> 27.3.1 (24K6330)</p><ul><li>发布日期: 2026/12/21</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
     <category term="tvOS" label="tvOS"/>
   </entry>
   <entry>
-    <title>visionOS 27.3 (24N6311)</title>
+    <title>visionOS 27.3.1 (24N6340)</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
-    <id>tag:apple-update-checker,2026-12-14:visionOS-27.3-24N6311</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated>
-    <summary>visionOS 27.3 更新</summary>
-    <content type="html"><![CDATA[<p><strong>visionOS</strong> 27.3 (24N6311)</p><ul><li>发布日期: 2026/12/14</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
+    <id>tag:apple-update-checker,2026-12-21:visionOS-27.3.1-24N6340</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>visionOS 27.3.1 更新</summary>
+    <content type="html"><![CDATA[<p><strong>visionOS</strong> 27.3.1 (24N6340)</p><ul><li>发布日期: 2026/12/21</li><li>类型: 小版本更新</li></ul><p><a href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md">查看详细信息</a></p>]]></content>
     <category term="visionOS" label="visionOS"/>
   </entry>
   <entry>
     <title>iOS 27.4</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
     <id>tag:apple-update-checker,2026-12-21:iOS-beta-27.4</id>
-    <published>2026-12-21T13:43:31.827Z</published>
-    <updated>2026-12-21T13:43:31.827Z</updated>
+    <published>2026-12-21T23:53:17.189Z</published>
+    <updated>2026-12-21T23:53:17.189Z</updated>
     <summary>iOS 27.4</summary>
     <content type="html"><![CDATA[<p><strong>iOS</strong> 27.4</p><p>类型: Beta 版本</p>]]></content>
     <category term="iOS" label="iOS"/>
@@ -73,8 +73,8 @@
     <title>macOS 27.4</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
     <id>tag:apple-update-checker,2026-12-21:macOS-beta-27.4</id>
-    <published>2026-12-21T13:43:31.827Z</published>
-    <updated>2026-12-21T13:43:31.827Z</updated>
+    <published>2026-12-21T23:53:17.189Z</published>
+    <updated>2026-12-21T23:53:17.189Z</updated>
     <summary>macOS 27.4</summary>
     <content type="html"><![CDATA[<p><strong>macOS</strong> 27.4</p><p>类型: Beta 版本</p>]]></content>
     <category term="macOS" label="macOS"/>
@@ -83,8 +83,8 @@
     <title>watchOS 27.4</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
     <id>tag:apple-update-checker,2026-12-21:watchOS-beta-27.4</id>
-    <published>2026-12-21T13:43:31.827Z</published>
-    <updated>2026-12-21T13:43:31.827Z</updated>
+    <published>2026-12-21T23:53:17.189Z</published>
+    <updated>2026-12-21T23:53:17.189Z</updated>
     <summary>watchOS 27.4</summary>
     <content type="html"><![CDATA[<p><strong>watchOS</strong> 27.4</p><p>类型: Beta 版本</p>]]></content>
     <category term="watchOS" label="watchOS"/>
@@ -93,8 +93,8 @@
     <title>tvOS 27.4</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
     <id>tag:apple-update-checker,2026-12-21:tvOS-beta-27.4</id>
-    <published>2026-12-21T13:43:31.827Z</published>
-    <updated>2026-12-21T13:43:31.827Z</updated>
+    <published>2026-12-21T23:53:17.189Z</published>
+    <updated>2026-12-21T23:53:17.189Z</updated>
     <summary>tvOS 27.4</summary>
     <content type="html"><![CDATA[<p><strong>tvOS</strong> 27.4</p><p>类型: Beta 版本</p>]]></content>
     <category term="tvOS" label="tvOS"/>
@@ -103,8 +103,8 @@
     <title>visionOS 27.4</title>
     <link href="https://github.com/xinming7/apple-update-checker/blob/main/UPDATE_STATUS.md"/>
     <id>tag:apple-update-checker,2026-12-21:visionOS-beta-27.4</id>
-    <published>2026-12-21T13:43:31.827Z</published>
-    <updated>2026-12-21T13:43:31.827Z</updated>
+    <published>2026-12-21T23:53:17.189Z</published>
+    <updated>2026-12-21T23:53:17.189Z</updated>
     <summary>visionOS 27.4</summary>
     <content type="html"><![CDATA[<p><strong>visionOS</strong> 27.4</p><p>类型: Beta 版本</p>]]></content>
     <category term="visionOS" label="visionOS"/>
