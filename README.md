@@ -8,7 +8,8 @@
 - 每 6 小时自动检查更新（Node.js 22）。调度名义上为 UTC 18/00/06/12，但 GitHub Actions 的
   `schedule` 实际会延迟数小时（实测偏晚 5~7 小时），不保证准时
 - 检测到新版本自动创建 GitHub Issue 通知
-- 支持 Telegram Bot 推送通知（HTML 安全截断，3 次重试）
+- 通知优先走 Apprise API 网关（`APPRISE_URL` + `APPRISE_KEY`，424/5xx 按 5s、15s 退避重试，404 不重试）
+- 未配置网关或投递失败时回退直连 Telegram Bot（HTML 安全截断，3 次重试）
 - **RSS Feed** 输出（Atom 格式），可用任意 RSS 阅读器订阅
 - 每日汇总推送由 Update Hub 负责（本仓库的 `daily-digest.yml` 已禁用，避免两条链路重复推送）
 - Beta 版本变更检测（仅在 Beta 版本升级时通知，避免重复）
@@ -72,14 +73,16 @@ gdmf/pmv 不含 XProtect 数据，需接入 Pallas（`gdmf/v2/assets` + `XProtec
 
 ## 配置
 
-### 必需 Secrets
+### 通知 Secrets（二选一，Apprise 优先）
 
 在 GitHub 仓库 → Settings → Secrets and variables → Actions 中添加：
 
 | Secret | 用途 |
 |--------|------|
-| `TELEGRAM_BOT_TOKEN` | Telegram Bot Token（从 [@BotFather](https://t.me/BotFather) 获取） |
-| `TELEGRAM_CHAT_ID` | Telegram Chat ID（从 [@userinfobot](https://t.me/userinfobot) 获取） |
+| `APPRISE_URL` | Apprise 网关地址，如 `https://apprise.example.com`；Actions Runner 访问不到 `127.0.0.1`，需公网可 HTTPS 入口 |
+| `APPRISE_KEY` | 网关配置 key，缺省 `tg` |
+| `TELEGRAM_BOT_TOKEN` | Telegram Bot Token（未配置 Apprise 或投递失败时回退直连） |
+| `TELEGRAM_CHAT_ID` | Telegram Chat ID（同上） |
 
 ### 可选 Secrets
 
@@ -118,7 +121,10 @@ PLATFORMS="ios,macos" npm run check
 # 指定仓库地址（用于生成链接）
 REPO_URL="https://github.com/你的用户名/apple-update-checker" npm run check
 
-# 带 Telegram 通知
+# 通过 Apprise 网关发通知（优先）
+APPRISE_URL="http://127.0.0.1:8000" APPRISE_KEY="tg" npm run check
+
+# 未配置 Apprise 时回退直连 Telegram
 TELEGRAM_BOT_TOKEN="token" TELEGRAM_CHAT_ID="chat_id" npm run check
 
 # 扫描安全公告
@@ -165,6 +171,7 @@ apple-update-checker/
 │   ├── services/
 │   │   ├── change-detector.ts
 │   │   ├── history.ts
+│   │   ├── apprise.ts
 │   │   ├── notifier.ts
 │   │   ├── platform-state.ts
 │   │   ├── update-hub.ts
@@ -187,7 +194,7 @@ apple-update-checker/
 │   └── workflows/
 │       ├── check-update.yml  # 主定时任务（更新检查 + 安全扫描 + RSS）
 │       ├── pr-ci.yml         # PR / main 的 lint 与测试
-│       └── daily-digest.yml  # 每日汇总 Telegram 推送
+│       └── daily-digest.yml  # 每日汇总推送（Apprise 优先，回退 Telegram）
 ├── data/
 │   ├── updates.json          # 更新数据（自动生成）
 │   ├── security.json         # 安全数据（自动生成）

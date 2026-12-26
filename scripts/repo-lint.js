@@ -194,7 +194,7 @@ check('workflow-check-update-contract', () => {
     'check-update.yml permissions must stay contents: write + issues: write');
   assert(/node-version:\s*['"]22['"]/.test(text), 'check-update.yml must use Node 22');
   assertInOrder(text, ['npm run check', 'npm run security', 'npm run rss'], 'check-update.yml steps');
-  for (const envName of ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'UPDATE_HUB_URL', 'UPDATE_HUB_TOKEN', 'PLATFORMS', 'REPO_URL']) {
+  for (const envName of ['APPRISE_URL', 'APPRISE_KEY', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'UPDATE_HUB_URL', 'UPDATE_HUB_TOKEN', 'PLATFORMS', 'REPO_URL']) {
     assert(text.includes(envName), `check-update.yml missing env wiring: ${envName}`);
   }
   assert(/if echo "\$OUTPUT" \| grep -q "NEW UPDATES DETECTED"; then/.test(text),
@@ -217,7 +217,7 @@ check('workflow-daily-digest-contract', () => {
   assert(/-\s+cron:\s*['"]0 12 \* \* \*['"]/.test(text), 'daily-digest.yml schedule must stay 0 12 * * *');
   assert(text.includes('workflow_dispatch:'), 'daily-digest.yml must keep workflow_dispatch');
   assert(text.includes('npm run digest'), 'daily-digest.yml must run npm run digest');
-  for (const envName of ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'UPDATE_HUB_URL', 'UPDATE_HUB_TOKEN']) {
+  for (const envName of ['APPRISE_URL', 'APPRISE_KEY', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'UPDATE_HUB_URL', 'UPDATE_HUB_TOKEN']) {
     assert(text.includes(envName), `daily-digest.yml missing env wiring: ${envName}`);
   }
 });

@@ -8,6 +8,7 @@ import {
   truncateHtmlMessage,
   updateTypeLabelTg,
 } from '../utils';
+import { sendViaApprise, type AppriseFetch, type AppriseLevel } from './apprise';
 
 export function formatTelegramMessage(
   newUpdates: UpdateRecord[],
@@ -133,4 +134,40 @@ export async function sendTelegramMessage(text: string): Promise<void> {
     const message = err instanceof Error ? err.message : String(err);
     console.warn('Failed to send Telegram notification:', message);
   }
+}
+
+export interface NotifyDeliveryOptions {
+  level?: AppriseLevel;
+  env?: NodeJS.ProcessEnv;
+  appriseFetch?: AppriseFetch;
+  appriseSleep?: (ms: number) => Promise<void>;
+  sendTelegram?: (text: string) => Promise<void>;
+}
+
+/**
+ * 统一通知出口：优先走 Apprise 网关，未配置或投递失败时回退直连 Telegram。
+ * 两者都未配置时 sendTelegramMessage 只记日志并跳过。
+ */
+export async function sendNotification(
+  text: string,
+  options: NotifyDeliveryOptions = {},
+): Promise<void> {
+  const apprise = await sendViaApprise({
+    body: text,
+    level: options.level,
+    env: options.env,
+    fetchImpl: options.appriseFetch,
+    sleepImpl: options.appriseSleep,
+  });
+
+  if (apprise.status === 'sent') {
+    console.log(`Notification sent via Apprise (${apprise.attempts} attempt(s)).`);
+    return;
+  }
+  if (apprise.status === 'failed') {
+    const label = apprise.code ? `HTTP ${apprise.code}` : 'network error';
+    console.warn(`Apprise delivery failed (${label}); falling back to Telegram.`);
+  }
+
+  await (options.sendTelegram ?? sendTelegramMessage)(text);
 }

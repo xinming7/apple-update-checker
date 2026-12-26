@@ -37,6 +37,8 @@ jobs:
       - name: Check updates
         id: check
         env:
+          APPRISE_URL: ${{ secrets.APPRISE_URL }}
+          APPRISE_KEY: ${{ secrets.APPRISE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           UPDATE_HUB_URL: ${{ secrets.UPDATE_HUB_URL }}
@@ -61,7 +63,9 @@ jobs:
       - name: Scan security updates
         id: security
         env:
-          # 降级时脚本自己发 Telegram 告警（只写 Step Summary 等于没告警）
+          # 降级时脚本自己发告警（Apprise 优先，未配置回退 Telegram；只写 Step Summary 等于没告警）
+          APPRISE_URL: ${{ secrets.APPRISE_URL }}
+          APPRISE_KEY: ${{ secrets.APPRISE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
