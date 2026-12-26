@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { SecurityEntry, SecurityMatch, UpdatesData } from '../types';
+import { sendNotification } from './notifier';
 
 /** 与本地 updates.json 匹配，补充 CVE 信息。 */
 export function matchWithLocalData(securityEntries: SecurityEntry[], dataDir: string): SecurityMatch[] {
@@ -74,23 +75,12 @@ export function detectDegraded(entries: SecurityEntry[], outputFile: string): st
 
 /** DEGRADED 告警旁路；失败不影响主流程。 */
 export async function sendDegradedAlert(reason: string): Promise<void> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) {
-    console.log('Telegram not configured, DEGRADED alert only in logs.');
-    return;
-  }
   const text = `⚠️ <b>Apple 安全公告解析降级</b>\n\n${String(reason).replace(/[<>&]/g, '')}\n\n`
     + `已保留上一次的有效数据，未覆盖 <code>data/security.json</code>。\n`
     + `<a href="https://support.apple.com/en-us/100100">查看 Apple 公告页</a>`;
   try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' }),
-      signal: AbortSignal.timeout(15000),
-    });
-    console.log(res.ok ? 'DEGRADED alert sent to Telegram.' : `DEGRADED alert failed: HTTP ${res.status}`);
+    await sendNotification(text, { level: 'warning' });
+    console.log('DEGRADED alert dispatched.');
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.warn(`DEGRADED alert failed: ${message}`);

@@ -9,7 +9,7 @@ import { fetchBetaFromDevDocs } from '../sources/beta';
 import { checkXProtectUpdate } from '../sources/xprotect';
 import { detectChanges } from '../services/change-detector';
 import { computeIntervalStats, updateHistory } from '../services/history';
-import { formatTelegramMessage, sendTelegramMessage } from '../services/notifier';
+import { formatTelegramMessage, sendNotification } from '../services/notifier';
 import { reportToUpdateHub } from '../services/update-hub';
 import { generateMarkdown } from '../renderers/update-status';
 import { updateTypeLabelTg } from '../utils';
@@ -133,13 +133,13 @@ export async function main(): Promise<void> {
     console.log('');
     console.log(`=== ${OUTPUT_MARKERS.newUpdates} ===`);
     for (const u of newUpdates) console.log(`NEW: ${u.platform} ${u.version} (${u.build})`);
-    await sendTelegramMessage(formatTelegramMessage(newUpdates, intervalStats, betaUpdates));
+    await sendNotification(formatTelegramMessage(newUpdates, intervalStats, betaUpdates), { level: 'info' });
     await reportToUpdateHub(newUpdates);
   } else if (betaChanges.length > 0) {
     console.log('');
     console.log(`=== ${OUTPUT_MARKERS.newBeta} ===`);
     for (const b of betaChanges) console.log(`BETA: ${b.platform} ${b.version} Beta ${b.betaNumber || ''}`);
-    await sendTelegramMessage(formatTelegramMessage([], intervalStats, betaChanges));
+    await sendNotification(formatTelegramMessage([], intervalStats, betaChanges), { level: 'info' });
   }
 }
 

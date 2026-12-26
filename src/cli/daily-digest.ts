@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 import type { DailyDigestData } from '../types';
-import { fetchWithRetry, truncateHtmlMessage } from '../utils';
+import { fetchWithRetry } from '../utils';
 import { formatDailyDigestMessage, readDailyDigestConfig } from '../services/daily-digest';
+import { readAppriseConfig } from '../services/apprise';
+import { sendNotification } from '../services/notifier';
 
 const config = readDailyDigestConfig();
 
@@ -14,30 +16,13 @@ async function fetchDigest(): Promise<DailyDigestData> {
   return data as DailyDigestData;
 }
 
-async function sendTelegram(text: string): Promise<{ ok?: boolean; description?: string }> {
-  const truncated = truncateHtmlMessage(text);
-  const res = await fetchWithRetry(`https://api.telegram.org/bot${config.telegramToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: config.chatId,
-      text: truncated,
-      parse_mode: 'HTML',
-      disable_web_page_preview: true,
-    }),
-  });
-  const result = await res.json<{ ok?: boolean; description?: string }>();
-  if (!result.ok) throw new Error(`Telegram: ${result.description}`);
-  return result;
-}
-
 export async function main(): Promise<void> {
   if (!config.hubUrl || !config.hubToken) {
     console.log('UPDATE_HUB_URL / UPDATE_HUB_TOKEN not configured, skip.');
     return;
   }
-  if (!config.telegramToken || !config.chatId) {
-    console.log('TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not configured, skip.');
+  if (!readAppriseConfig() && (!config.telegramToken || !config.chatId)) {
+    console.log('APPRISE_URL / TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID not configured, skip.');
     return;
   }
 
@@ -49,8 +34,8 @@ export async function main(): Promise<void> {
   }
 
   const msg = formatDailyDigestMessage(digest, config.hubUrl);
-  await sendTelegram(msg);
-  console.log('Telegram sent successfully.');
+  await sendNotification(msg, { level: 'info' });
+  console.log('Daily digest notification dispatched.');
 }
 
 if (require.main === module) {

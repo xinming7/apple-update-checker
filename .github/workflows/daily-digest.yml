@@ -23,8 +23,10 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm ci
-      - name: Send daily digest via Telegram
+      - name: Send daily digest via notification gateway
         env:
+          APPRISE_URL: ${{ secrets.APPRISE_URL }}
+          APPRISE_KEY: ${{ secrets.APPRISE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           UPDATE_HUB_URL: ${{ secrets.UPDATE_HUB_URL }}

@@ -10,6 +10,7 @@ const path = require('node:path');
 const beta = require('../dist/sources/beta');
 const xprotect = require('../dist/sources/xprotect');
 const notifier = require('../dist/services/notifier');
+const apprise = require('../dist/services/apprise');
 const renderer = require('../dist/renderers/update-status');
 
 const sampleUpdates = [
@@ -99,4 +100,144 @@ test('xprotect: persists new version and returns update record', async () => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// ─── Apprise 网关 ──────────────────────────────────────────────
+
+function appriseResponse(status) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    text: async () => (status >= 300 ? `body-${status}` : ''),
+  };
+}
+
+test('apprise: config defaults to tg key and strips trailing slashes', () => {
+  assert.deepStrictEqual(apprise.readAppriseConfig({}), null);
+  assert.deepStrictEqual(apprise.readAppriseConfig({ APPRISE_URL: '   ' }), null);
+  assert.deepStrictEqual(
+    apprise.readAppriseConfig({ APPRISE_URL: 'http://127.0.0.1:8000///' }),
+    { url: 'http://127.0.0.1:8000', key: 'tg' },
+  );
+  assert.deepStrictEqual(
+    apprise.readAppriseConfig({ APPRISE_URL: 'http://gw:8000', APPRISE_KEY: 'alert' }),
+    { url: 'http://gw:8000', key: 'alert' },
+  );
+  assert.strictEqual(
+    apprise.appriseNotifyUrl({ url: 'http://gw:8000', key: 'tg' }),
+    'http://gw:8000/notify/tg',
+  );
+});
+
+test('apprise: 424 and 5xx retry, 404 and other 4xx do not', () => {
+  assert.strictEqual(apprise.isRetryableStatus(424), true, '424 = at least one target failed');
+  assert.strictEqual(apprise.isRetryableStatus(500), true);
+  assert.strictEqual(apprise.isRetryableStatus(503), true);
+  assert.strictEqual(apprise.isRetryableStatus(404), false, '404 means the key is missing; retry is pointless');
+  assert.strictEqual(apprise.isRetryableStatus(400), false);
+  assert.deepStrictEqual(apprise.APPRISE_RETRY_DELAYS_MS, [5000, 15000]);
+});
+
+test('apprise: posts form fields and trims body to the gateway limit', async () => {
+  const calls = [];
+  const result = await apprise.sendViaApprise({
+    body: `<b>${'长'.repeat(4000)}</b>`,
+    level: 'success',
+    env: { APPRISE_URL: 'http://gw:8000', APPRISE_KEY: 'tg' },
+    fetchImpl: async (url, init) => {
+      calls.push({ url, init });
+      return appriseResponse(200);
+    },
+    sleepImpl: async () => { throw new Error('must not sleep on success'); },
+  });
+
+  assert.deepStrictEqual(result, { status: 'sent', attempts: 1 });
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(calls[0].url, 'http://gw:8000/notify/tg');
+  assert.strictEqual(calls[0].init.method, 'POST');
+  assert.strictEqual(calls[0].init.headers['Content-Type'], 'application/x-www-form-urlencoded');
+  const form = new URLSearchParams(calls[0].init.body);
+  assert.strictEqual(form.get('format'), 'html');
+  assert.strictEqual(form.get('type'), 'success');
+  assert.ok(form.get('body').length <= apprise.APPRISE_MAX_BODY, 'body must be trimmed to 3500 chars');
+});
+
+test('apprise: 424 retries with 5s/15s backoff and reports recovery', async () => {
+  const sleeps = [];
+  let attempt = 0;
+  const result = await apprise.sendViaApprise({
+    body: 'hello',
+    env: { APPRISE_URL: 'http://gw:8000' },
+    fetchImpl: async () => {
+      attempt++;
+      return appriseResponse(attempt === 1 ? 424 : 200);
+    },
+    sleepImpl: async (ms) => { sleeps.push(ms); },
+  });
+
+  assert.deepStrictEqual(result, { status: 'sent', attempts: 2 });
+  assert.deepStrictEqual(sleeps, [5000]);
+});
+
+test('apprise: 404 fails immediately without retrying', async () => {
+  let calls = 0;
+  const sleeps = [];
+  const result = await apprise.sendViaApprise({
+    body: 'hello',
+    env: { APPRISE_URL: 'http://gw:8000' },
+    fetchImpl: async () => { calls++; return appriseResponse(404); },
+    sleepImpl: async (ms) => { sleeps.push(ms); },
+  });
+
+  assert.strictEqual(calls, 1);
+  assert.deepStrictEqual(sleeps, []);
+  assert.strictEqual(result.status, 'failed');
+  assert.strictEqual(result.code, 404);
+  assert.strictEqual(result.retryable, false);
+});
+
+test('apprise: exhausted 5xx retries surface as retryable failure', async () => {
+  const sleeps = [];
+  let calls = 0;
+  const result = await apprise.sendViaApprise({
+    body: 'hello',
+    env: { APPRISE_URL: 'http://gw:8000' },
+    fetchImpl: async () => { calls++; return appriseResponse(503); },
+    sleepImpl: async (ms) => { sleeps.push(ms); },
+  });
+
+  assert.strictEqual(calls, 3, 'one initial attempt plus two backoff retries');
+  assert.deepStrictEqual(sleeps, [5000, 15000]);
+  assert.strictEqual(result.status, 'failed');
+  assert.strictEqual(result.retryable, true);
+});
+
+test('notifier: Apprise success short-circuits the Telegram fallback', async () => {
+  const telegram = [];
+  await notifier.sendNotification('<b>hi</b>', {
+    level: 'warning',
+    env: { APPRISE_URL: 'http://gw:8000' },
+    appriseFetch: async () => appriseResponse(200),
+    appriseSleep: async () => {},
+    sendTelegram: async (text) => { telegram.push(text); },
+  });
+  assert.deepStrictEqual(telegram, [], 'Telegram must stay untouched when Apprise succeeds');
+});
+
+test('notifier: falls back to Telegram when Apprise is unconfigured or fails', async () => {
+  const unconfigured = [];
+  await notifier.sendNotification('plain', {
+    env: {},
+    sendTelegram: async (text) => { unconfigured.push(text); },
+  });
+  assert.deepStrictEqual(unconfigured, ['plain'], 'no APPRISE_URL must keep direct Telegram');
+
+  const failed = [];
+  await notifier.sendNotification('plain', {
+    env: { APPRISE_URL: 'http://gw:8000' },
+    appriseFetch: async () => { throw new Error('connect ECONNREFUSED'); },
+    appriseSleep: async () => {},
+    sendTelegram: async (text) => { failed.push(text); },
+  });
+  assert.deepStrictEqual(failed, ['plain'], 'Apprise network failure must fall back to Telegram');
 });
