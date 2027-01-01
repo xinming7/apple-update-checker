@@ -1,6 +1,6 @@
 # Apple 安全更新追踪
 
-> 最后扫描: 2027/1/1 06:55:04
+> 最后扫描: 2027/1/1 12:26:21
 
 > 数据来源: [Apple Security Updates](https://support.apple.com/en-us/100100)
 
